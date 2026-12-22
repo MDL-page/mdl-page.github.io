@@ -102,3 +102,4 @@ footer{background:var(--dark);color:#fff;padding:56px 0 32px;font-size:15.5px}fo
 .banner.bright::before{background:linear-gradient(#1a1210a6,transparent 30%),radial-gradient(75% 130% at 10% 100%,#1a1210d9,#1a12108c 50%,#1a12101a 100%),var(--i) 50% 32%/cover}
 .banner.bright{min-height:460px}
 #stats button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+sub,sup{font-size:.68em;line-height:0;letter-spacing:0}
