@@ -509,6 +509,10 @@ window.FACILITIES_EXPERIMENTAL = [
     text: "For heating materials under controlled conditions: two high-temperature units for processes above 1200 °C and one general-purpose unit for routine heat treatments." },
   { photo: "fac-7.jpg", name: "Tube furnace",
     text: "Operates under vacuum or inert gas, suppressing the unwanted reactions that occur when specimens are exposed to air at high temperatures." },
+  { photo: "fac-11.jpg", name: "Muffle furnace",
+    text: "Heat treatment in air at up to 1100 °C with a controlled heating rate. Lab Companion MF2 series." },
+  { photo: "fac-12.jpg", name: "Drying oven",
+    text: "Holds a set temperature for a set time to dry specimens and labware. SungChan." },
   { photo: "fac-8.jpg", name: "Grinding and polishing machine",
     text: "For shaping specimens through grinding and for achieving a mirror finish." },
   { photo: "fac-9.jpg", name: "Abrasive cutter",
@@ -517,6 +521,12 @@ window.FACILITIES_EXPERIMENTAL = [
     text: "Accurate, slow-speed cutting of relatively small metal specimens." },
   { photo: "fac-5.jpg", name: "Ultrasonic cleaner",
     text: "High-frequency sound waves in a liquid remove contaminants from small parts." },
+  { photo: "fac-14.jpg", name: "Analytical balance",
+    text: "Weighs small samples to 0.1 mg inside a glass draft shield. Hansung HS-S series." },
+  { photo: "fac-13.jpg", name: "Precision balance",
+    text: "Weighs larger quantities to 0.01 g. Hansung HS-AA series." },
+  { photo: "fac-15.jpg", name: "Centrifuge",
+    text: "Separates particles from liquids at up to 3,600 rpm, with room for six 15 mL tubes. Hanil HA-12." },
 ];
 
 window.FACILITIES_COMPUTATIONAL = [
