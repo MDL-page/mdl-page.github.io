@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Microstructure Design Laboratory</title>
+<meta name="claude:search" content="Website of the Microstructure Design Laboratory (MDL) at Kyungpook National University. Opens on a full-screen linear accelerator render whose focus travels down the tube as you scroll, then research areas, news, publications, members, facilities and contact. White pages, copper accents, large photographs, thin vertical guide lines.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><b>MDL</b><span>Microstructure Design Laboratory</span></a>
+    <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#research">Research</a><a href="#publications">Publications</a><a href="#members">Members</a><a href="#news">News</a><a href="#facilities">Facilities</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<div class="view" data-view="home">
+  <section id="focus">
+    <div id="stage">
+      <img id="photo" alt="3D rendering of a linear accelerator: a copper accelerating structure running straight down a steel tube">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <div class="wrap caps">
+        <div class="cap" data-from="-1" data-to=".27">
+          <p class="kick">Kyungpook National University · Materials Science and Metallurgical Engineering</p>
+          <h1>Microstructure Design Laboratory</h1>
+          <a class="btn" href="#research">Explore research</a>
+        </div>
+        <div class="cap" data-from=".33" data-to=".62">
+          <p class="big">We diagnose microstructure to design materials with better performance.</p>
+        </div>
+        <div class="cap" data-from=".68" data-to="2">
+          <p class="big">From microstructural understanding to materials engineered at the atomic and mesoscale.</p>
+        </div>
+      </div>
+      <p id="hint">Scroll to move the focus</p>
+    </div>
+  </section>
+
+  <section class="quick">
+    <div class="wrap">
+      <h2>Quick links</h2>
+      <div class="four">
+        <a href="#research"><svg viewBox="0 0 32 32"><path d="M16 3l11 6.5v13L16 29 5 22.500v-13zM16 3v8m0 0l-6 4v6l6 4 6-4v-6zM5 9.500l5 5.500m17-5.500L22 15M16 29v-4"/></svg><b>Research</b></a>
+        <a href="#publications"><svg viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7zM20 3v6h6M11 15h11M11 20h11M11 25h7"/></svg><b>Publications</b></a>
+        <a href="#members"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="5"/><path d="M3 28c0-6 4-9 9-9s9 3 9 9M20 6.500a5 5 0 010 9M24 20c3 1.500 5 4 5 8"/></svg><b>Members</b></a>
+        <a href="#contact"><svg viewBox="0 0 32 32"><path d="M16 29c6-8 10-12.500 10-17a10 10 0 00-20 0c0 4.500 4 9 10 17z"/><circle cx="16" cy="12" r="3.500"/></svg><b>Visit us</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <h2>Structure decides performance</h2>
+    <p>Our research focuses on uncovering the mechanisms governing microstructural evolution, and on using that knowledge to develop high-performance materials for practical applications. We bring together experiments, computational analysis and data-driven insights.</p>
+    <a class="more" href="#research">See our research</a>
+  </section>
+
+  <section class="topics" aria-label="Research topics">
+    <a href="#research-solidification" style="--i:url(../img/research-0.jpg)"><h3>Metal solidification</h3><p>Casting, in situ radiography and tomography, and computer vision, aimed at better microstructures for recycled structural materials.</p><span>Read more</span></a>
+    <a href="#research-extreme" style="--i:url(../img/research-1.jpg)"><h3>Materials in extreme conditions</h3><p>Custom in situ cells that recreate harsh environments, to watch structural materials degrade in real time.</p><span>Read more</span></a>
+    <a href="#research-printing" style="--i:url(../img/research-2.jpg)"><h3>Metal 3D printing</h3><p>Laser-wire directed energy deposition and internal geometry design for stronger components.</p><span>Read more</span></a>
+    <a href="#research-characterization" style="--i:url(../img/research-3.jpg)"><h3>Advanced characterization</h3><p>Diffraction, scattering, imaging and spectroscopy at synchrotrons around the world.</p><span>Read more</span></a>
+  </section>
+
+  <section id="grow">
+    <div class="pin">
+      <div class="pic"><img src="img/ring.jpg" alt="Aerial view of a synchrotron light source" loading="lazy"></div>
+      <div class="wrap over">
+        <h2>How we work</h2>
+        <dl class="four">
+          <div><dt>Fabrication</dt><dd>Casting, rapid solidification and additive manufacturing</dd></div>
+          <div><dt>Characterization</dt><dd>Ex situ and in situ electron microscopy and synchrotron techniques</dd></div>
+          <div><dt>Analysis</dt><dd>Algorithm development, thermodynamics and kinetics</dd></div>
+          <div><dt>Application</dt><dd>Bridging research with real-world impact</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="head"><h2>Latest news</h2><a class="more" href="#news">All news</a></div>
+    <div class="three" id="homeNews"></div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap block">
+      <div class="head"><h2>Selected publications</h2><a class="more" href="#publications">All publications</a></div>
+      <div class="cards">
+        <a class="lead" href="http://journals.aps.org/prl/abstract/10.1103/bsbs-rryl"><small>Physical Review Letters · 2025</small><h3>Defect-free growth of decagonal quasicrystals around obstacles</h3><p>Featured in Physics and Physics Today</p></a>
+        <a href="https://www.sciencedirect.com/science/article/pii/S0022311525007950"><img src="img/fig-iodide.jpg" alt="Schematic of iodide salt corrosion in a NiCr20 alloy" loading="lazy"><small>Journal of Nuclear Materials · 2026</small><h3>Exploring iodide-mediated corrosion in NiCr20 alloys</h3></a>
+        <a href="https://www.sciencedirect.com/science/article/pii/S1359645423007516"><img src="img/fig-hottear.jpg" alt="Hot tears nucleating, growing and coalescing" loading="lazy"><small>Acta Materialia · 2024</small><h3>Revealing hot tear formation dynamics in Al-Cu alloys with X-ray radiography</h3></a>
+        <a href="https://www.nature.com/articles/s41467-021-26070-9"><img src="img/fig-collision.jpg" alt="Two quasicrystal grains colliding, side and top views" loading="lazy"><small>Nature Communications · 2021</small><h3>Formation of a single quasicrystal upon collision of multiple grains</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="values"><div class="wrap"><h2>Lab values</h2><p>Creativity, integrity, diligence, perseverance and harmony.</p></div></section>
+</div>
+
+<div class="view" data-view="research" hidden>
+  <div class="banner" style="--i:url(../img/grains.jpg)"><div class="wrap"><h1>Research</h1><p>Understanding and controlling the evolution of materials’ microstructure is fundamental to advancing technology.</p></div></div>
+  <section class="topic wrap" id="research-solidification">
+    <div class="txt"><h2>Metal solidification</h2>
+    <p>We investigate metal solidification to understand microstructural evolution and enhance material performance. Our research combines lab-based casting methods, synchrotron-based techniques (e.g., in situ radiography and tomography), and advanced computer vision to enable quantitative characterization and a comprehensive understanding of the solidification process.</p>
+    <p>Ultimately, we aim to design favorable microstructures for recycled structural materials.</p>
+    <p class="vids"><a class="more" href="https://drive.google.com/file/d/1bVz4tJbDjGlbwefdtB_dC8OdfZDOB5L0/view">Video: detection of hot tears during solidification of Al-Cu alloys</a><a class="more" href="https://drive.google.com/file/d/1FqtrDgJqMjXCw4RWyJPHE_YZuGAAP1Zp/view">Video: interdendritic liquid flow using Pb droplet tracking</a></p></div>
+    <figure><img src="img/research-0.jpg" alt="Molten metal being poured"></figure>
+  </section>
+  <section class="topic wrap" id="research-extreme">
+    <div class="txt"><h2>Materials in extreme conditions</h2>
+    <p>Understanding the behavior of materials under extreme environments is critically important for ensuring safety, for example in structural components of nuclear reactors. To this end, we design custom in situ cells that simulate extreme conditions and conduct real-time experiments to study material degradation.</p>
+    <p>Our ultimate goal is to develop more tolerant and reliable structural materials for such harsh environments.</p></div>
+    <figure><img src="img/research-1.jpg" alt="Nuclear power plant with a cooling tower" loading="lazy"></figure>
+    <figure class="wide"><img src="img/corrosion.jpg" alt="X-ray image series of an alloy corroding at 8.3 and 10.5 keV" loading="lazy"><figcaption>In situ characterization of molten salt corrosion on a Ni-based alloy under different radiation conditions</figcaption></figure>
+  </section>
+  <section class="topic wrap" id="research-printing">
+    <div class="txt"><h2>Metal 3D printing</h2>
+    <p>Although we do not yet have metal 3D printing equipment, we see great potential in using LW-DED (Laser Wire – Directed Energy Deposition) for fabricating metal components with relative ease. Its ability to produce parts quickly and with flexibility makes it especially promising for military applications.</p>
+    <p>In addition, we plan to explore structure-driven enhancements of material properties through internal geometry design (e.g., superstructures) and 3D volumetric analysis.</p></div>
+    <figure><img src="img/research-2.jpg" alt="Laser depositing metal on a turbine-shaped part" loading="lazy"></figure>
+    <figure class="half"><img src="img/lattice.jpg" alt="Metal lattice cube held in a hand" loading="lazy"></figure><figure class="half"><img src="img/impeller.jpg" alt="Printed metal impellers" loading="lazy"></figure>
+  </section>
+  <section class="topic wrap" id="research-characterization">
+    <div class="txt"><h2>Advanced characterization</h2>
+    <p>We utilize advanced synchrotron techniques (diffraction, scattering, imaging, spectroscopy and more) and travel to major synchrotron facilities around the world (NSLS-II, APS, PETRA III, PAL and others) to conduct cutting-edge experiments.</p>
+    <p>In parallel, we develop automated algorithms capable of handling TB-scale datasets and apply computer vision techniques for high-throughput, image-based materials characterization.</p></div>
+    <figure><img src="img/research-3.jpg" alt="Synchrotron ring at dusk" loading="lazy"></figure>
+  </section>
+</div>
+
+<div class="view" data-view="publications" hidden>
+  <div class="banner" style="--i:url(../img/fig-kfes.jpg)"><div class="wrap"><h1>Publications</h1><p>Journal articles from the group and Prof. Insung Han.</p></div></div>
+  <section class="wrap block">
+    <div class="tools"><label>Search<input id="q" type="search" placeholder="Title, author or journal" autocomplete="off"></label><label>Year<select id="yr"></select></label><p id="count" role="status"></p><a class="more" href="https://scholar.google.com/citations?user=PzqHyVgAAAAJ">Google Scholar</a></div>
+    <div id="pubs"></div>
+  </section>
+</div>
+
+<div class="view" data-view="members" hidden>
+  <div class="banner" style="--i:url(../img/news-14.jpg)"><div class="wrap"><h1>Members</h1><p>The people behind the experiments.</p></div></div>
+  <section class="wrap block pi">
+    <img src="img/member-0.jpg" alt="Insung Han">
+    <div><small>Principal investigator</small><h2>Insung Han</h2>
+    <p>Insung is an Assistant Professor in the Department of Materials Science and Metallurgical Engineering at Kyungpook National University (경북대학교 금속재료공학과). His research focuses on metal solidification control for metal recycling and 3D printing, materials in extreme environments (e.g. corrosion, radiation), and in situ X-ray analysis using advanced computer vision techniques.</p>
+    <p><a class="more" href="mailto:insung@knu.ac.kr">insung@knu.ac.kr</a></p>
+    <div class="cv"><div><h3>Professional experience</h3><ul><li><b>2025 – present</b>Assistant Professor, Kyungpook National University</li><li><b>2025</b>Staff Scientist, Brookhaven National Laboratory</li><li><b>2023 – 2025</b>Research Associate, Brookhaven National Laboratory</li><li><b>2020 – 2023</b>Postdoctoral Research Assistant, Oxford University</li></ul></div>
+    <div><h3>Education</h3><ul><li><b>2017 – 2020</b>Ph.D., University of Michigan, Ann Arbor</li><li><b>2015 – 2016</b>M.S., University of Illinois Urbana-Champaign</li><li><b>2009 – 2015</b>B.S., Sungkyunkwan University</li></ul></div></div></div>
+  </section>
+  <section class="wrap block"><h2>Graduate students</h2><div class="people" id="grad"></div></section>
+  <section class="wrap block"><h2>Undergraduate students</h2><div class="people" id="under"></div></section>
+  <section class="wrap block"><h2>Alumni</h2><ul class="plain"><li>Young-A Youn, Undergraduate Researcher</li><li>Donghwan Son, Undergraduate Researcher</li></ul></section>
+</div>
+
+<div class="view" data-view="news" hidden>
+  <div class="banner" style="--i:url(../img/news-5.jpg)"><div class="wrap"><h1>News</h1><p>Beamtimes, conferences and life in the lab.</p></div></div>
+  <section class="wrap block" id="newsList"></section>
+</div>
+
+<div class="view" data-view="facilities" hidden>
+  <div class="banner" style="--i:url(../img/news-17.jpg)"><div class="wrap"><h1>Facilities</h1><p>We are still setting up experimental and computational facilities; this list is being updated.</p></div></div>
+  <section class="wrap block"><h2>Experimental</h2><div class="gear" id="gearE"></div></section>
+  <section class="wrap block"><h2>Computational</h2><div class="gear" id="gearC"></div></section>
+</div>
+
+<div class="view" data-view="contact" hidden>
+  <div class="banner" style="--i:url(../img/news-65.jpg)"><div class="wrap"><h1>Contact</h1><p>Please feel free to visit us or send an email.</p></div></div>
+  <section class="wrap block reach">
+    <div><h2>Microstructure Design Laboratory</h2><address>Engineering Building 3, Rooms 402 and 403<br>Department of Materials Science and Metallurgical Engineering<br>Kyungpook National University<br>80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea</address>
+    <a class="more" href="https://www.google.com/maps/search/?api=1&query=35.887693,128.609833">Open in Google Maps</a></div>
+    <dl><dt>Email</dt><dd><a href="mailto:insung@knu.ac.kr">insung@knu.ac.kr</a></dd><dt>Phone</dt><dd><a href="tel:+82539507821">+82 53-950-7821</a></dd><dt>Fax</dt><dd>+82 53-950-6559</dd></dl>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Microstructure Design Laboratory</b><p>Department of Materials Science and Metallurgical Engineering<br>Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566</p></div>
+  <div class="links"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#members">Members</a><a href="#news">News</a><a href="#facilities">Facilities</a><a href="#contact">Contact</a></div>
+  <div><a href="mailto:insung@knu.ac.kr">insung@knu.ac.kr</a><p>+82 53-950-7821</p></div>
+  <p class="fine">The accelerator on the home page is a 3D rendering, not a photograph of a real facility.</p>
+</div></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hero-data.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
