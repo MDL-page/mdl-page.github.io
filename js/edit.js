@@ -19,7 +19,7 @@ const say=t=>{ $('toast').textContent=t; $('toast').className='on'; clearTimeout
 const url=n=>W.PREVIEW[n]||'img/'+n;
 
 /* ---------- 고정 문구 찾기: 원본 html 에서의 위치까지 기억해 그 자리만 바꿉니다 ---------- */
-const DYN='header,script,style,dialog,svg,#homeNews,#pubs,#grad,#under,#alumni,#newsList,#gearE,#gearC,#yr,#count,#updated,.tools,.skip';
+const DYN='header,script,style,dialog,svg,#homeNews,#pubs,#grad,#under,#alumni,#newsList,#gearE,#gearC,#yr,#count,#updated,#stats,.tools,.skip';
 function scan(doc){
   const out=[], walk=e=>{
     if(e.matches(DYN)) return;
