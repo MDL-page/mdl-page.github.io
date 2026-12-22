@@ -1,3 +1,6 @@
+/* 디자인 파일. 색을 바꾸려면 아래 :root 의 값만 고치면 전체에 적용됩니다.
+   --ink 글자 / --soft 옅은 글자 / --copper 강조색 / --glow 밑줄색 / --tint 회색 바탕 / --dark 어두운 바탕
+   --W 본문 최대 폭 / --H 상단 메뉴 높이. 820px 이하 규칙은 휴대폰·태블릿용입니다. */
 :root{color-scheme:light;--ink:#1a1310;--soft:#5b524d;--copper:#b4441a;--glow:#f58a4b;--tint:#eceef0;--line:#d6d8da;--dark:#1a1210;--W:1200px;--G:24px;--H:76px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--H)}
@@ -86,3 +89,4 @@ footer{background:var(--dark);color:#fff;padding:56px 0 32px;font-size:15.5px}fo
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .gear .g{position:relative}.gear .g img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
 @media(max-width:820px){.topics a::after{background:linear-gradient(#1a121066,#1a1210e6 70%)}}
+.pics button{min-width:90px}#updated{white-space:nowrap}
