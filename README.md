@@ -1,7 +1,9 @@
 # MDL 홈페이지 수정 안내
 
 경북대학교 Microstructure Design Laboratory 홈페이지입니다.
-주소: https://mdl-page.github.io/ (구글 사이트의 "New site preview" 페이지에도 같은 화면이 들어 있습니다)
+주소: https://mdl-page.github.io/ (구글 사이트 https://sites.google.com/view/microstructure-design 의 첫 화면에도 같은 화면이 들어 있습니다)
+
+수정한 파일을 올리면 1~2분 뒤 사이트에 반영됩니다. 이미 열어 둔 창은 새로고침하면 새 내용이 나옵니다.
 
 ## 무엇을 고치려면 어디를 열까
 
