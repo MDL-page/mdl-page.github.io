@@ -8,7 +8,7 @@ const ON={home:['NEWS'],publications:['PUBS','BOLD_AUTHORS'],members:['GRADUATES
 const BLANK={NEWS:()=>({text:'New post',photos:[]}),PUBS:()=>({year:'In press',title:'New article title',authors:'I. Han',journal:'Journal name',link:''}),
   GRADUATES:()=>({photo:'member-10.jpg',name:'New member',role:'Master’s student',text:'',email:''}),UNDERGRADUATES:()=>({photo:'member-10.jpg',name:'New member',role:'Third year',text:'',email:''}),
   ALUMNI:()=>'Name, Undergraduate Researcher',BOLD_AUTHORS:()=>'A. Name',FACILITIES_EXPERIMENTAL:()=>({photo:'fac-6.jpg',name:'New equipment',text:''}),FACILITIES_COMPUTATIONAL:()=>({photo:'fac-4.jpg',name:'New equipment',text:''})};
-const FIELD={year:['구분','Under review, In press 또는 연도'],title:['제목'],authors:['저자'],journal:['저널, 권, 쪽'],link:['링크','없으면 비워 두세요'],name:['이름'],role:['과정 또는 학년'],text:['내용'],email:['이메일']};
+const FIELD={year:['구분','Under review, In press 또는 연도'],title:['제목','첨자는 Mg_3Bi_2, Fe^{3+} 처럼'],authors:['저자'],journal:['저널, 권, 쪽'],link:['링크','없으면 비워 두세요'],name:['이름'],role:['과정 또는 학년'],text:['내용','첨자는 Mg_3Bi_2, Fe^{3+} 처럼'],email:['이메일']};
 let W,D,srcHtml,srcData,base,S,slots=[],files={},hist=[],sel=null,typing=null,timer;
 
 /* ---------- 상태: data(목록), slot(고정 문구·사진·링크), memo ---------- */
@@ -20,6 +20,7 @@ const url=n=>W.PREVIEW[n]||'img/'+n;
 
 /* ---------- 고정 문구 찾기: 원본 html 에서의 위치까지 기억해 그 자리만 바꿉니다 ---------- */
 const DYN='header,script,style,dialog,svg,#homeNews,#pubs,#grad,#under,#alumni,#newsList,#gearE,#gearC,#yr,#count,#updated,#stats,.tools,.skip';
+const AUTO=/<!--auto:(\w+)-->[\s\S]*?<!--\/auto-->/g;
 function scan(doc){
   const out=[], walk=e=>{
     if(e.matches(DYN)) return;
@@ -28,24 +29,24 @@ function scan(doc){
     if(src&&src.startsWith('img/')) out.push({kind:'pic',el:e,v:src.slice(4)});
     const m=st&&st.match(/url\(\.\.\/img\/([^)]+)\)/); if(m) out.push({kind:'pic',bg:1,el:e,v:m[1]});
     const kids=[...e.children];
-    if(e.textContent.trim()&&kids.every(c=>/^(B|BR)$/.test(c.tagName))&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())) out.push({kind:'text',el:e,v:e.innerHTML});
+    if(e.textContent.trim()&&kids.every(c=>/^(B|BR|SUB|SUP)$/.test(c.tagName))&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())) out.push({kind:'text',el:e,v:e.innerHTML});
     else kids.forEach(walk);
   };
   [...doc.querySelector('main').children,doc.querySelector('footer')].forEach(walk); return out;
 }
 function locate(list){
-  let cur=srcHtml.indexOf('<main>'), inTag=cur;
+  const text=srcHtml.replace(AUTO,m=>' '.repeat(m.length)); let cur=text.indexOf('<main>');
   for(const s of list){
     // 링크와 사진은 태그 안에, 글은 태그 뒤에 있으므로 문서 순서대로 앞에서부터 찾습니다
     const key=s.kind==='text'?'>'+s.v+'<':s.kind==='link'?'href="'+s.v+'"':s.bg?'url(../img/'+s.v+')':'src="img/'+s.v+'"';
     const skip=s.kind==='text'?1:s.kind==='link'?6:s.bg?11:9;
-    let i=srcHtml.indexOf(key,s.kind==='text'?Math.max(cur-1,0):cur);
+    let i=text.indexOf(key,s.kind==='text'?Math.max(cur-1,0):cur);
     if(i<0){ s.lost=1; continue; }
     s.start=i+skip; s.end=s.start+s.v.length; if(s.kind==='text') cur=s.end;
   }
 }
 function clean(e){
-  const go=n=>n.nodeType===3?n.data.replace(/\u00a0/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):n.nodeType!==1?'':n.tagName==='BR'?'<br>':/^(B|STRONG)$/.test(n.tagName)?'<b>'+[...n.childNodes].map(go).join('')+'</b>':(/^(DIV|P)$/.test(n.tagName)?'<br>':'')+[...n.childNodes].map(go).join('');
+  const go=n=>n.nodeType===3?n.data.replace(/\u00a0/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):n.nodeType!==1?'':n.tagName==='BR'?'<br>':/^SU[BP]$/.test(n.tagName)?'<'+n.tagName.toLowerCase()+'>'+n.textContent.replace(/[&<>]/g,'')+'</'+n.tagName.toLowerCase()+'>':/^(B|STRONG)$/.test(n.tagName)?'<b>'+[...n.childNodes].map(go).join('')+'</b>':(/^(DIV|P)$/.test(n.tagName)?'<br>':'')+[...n.childNodes].map(go).join('');
   return [...e.childNodes].map(go).join('').replace(/^(<br>)+|(<br>)+$/g,'');
 }
 const show=(s,v)=>{ if(s.kind==='text'){ if(s.el.innerHTML!==v) s.el.innerHTML=v; } else if(s.kind==='link') s.el.setAttribute('href',v); else if(s.bg) s.el.style.setProperty('--i','url("'+new URL(url(v),location.href)+'")'); else s.el.src=url(v); };
@@ -161,7 +162,8 @@ const linkOf=el=>{ const a=el.closest('a'); return a?slots.findIndex(s=>s.kind==
 const linkBox=el=>{ const i=linkOf(el); return i<0?'':`<label for="f-href">연결되는 주소</label><input id="f-href" data-i="${i}" value="${esc(val(i))}">`; };
 const wireLink=()=>{ const e=$('f-href'); if(e) e.onchange=()=>{ mark(); setSlot(e.dataset.i,e.value.trim()); draw(); }; };
 function pickText(i){
-  sel=null; mode(); panel.innerHTML=`<div class="row" style="margin-top:0"><button id="back">← 목록</button></div><h2>문구 고치기</h2><p>왼쪽 화면에서 그대로 입력하세요. 줄을 바꾸려면 Enter 를 누릅니다.</p>${linkBox(slots[i].el)}<div class="row"><button id="orig">원래 문구로</button></div>`;
+  sel=null; mode(); panel.innerHTML=`<div class="row" style="margin-top:0"><button id="back">← 목록</button></div><h2>문구 고치기</h2><p>왼쪽 화면에서 그대로 입력하세요. 줄을 바꾸려면 Enter 를 누릅니다.</p><div class="row"><button id="dn">x₂ 아래첨자</button><button id="upp">x² 위첨자</button></div><p class="s">첨자로 만들 글자를 먼저 드래그해서 고른 뒤 누르세요. 한 번 더 누르면 풀립니다.</p>${linkBox(slots[i].el)}<div class="row"><button id="orig">원래 문구로</button></div>`;
+  for(const [id,cmd] of [['dn','subscript'],['upp','superscript']]){ $(id).onmousedown=e=>e.preventDefault(); $(id).onclick=()=>{ const s=slots[i]; if(W.getSelection().isCollapsed) return say('첨자로 만들 글자를 먼저 고르세요'); if(s.fresh){ mark(); s.fresh=0; } D.execCommand('styleWithCSS',false,false); D.execCommand(cmd); setSlot(i,clean(s.el)); status(); }; }
   $('back').onclick=home; wireLink(); $('orig').onclick=()=>{ mark(); setSlot(i,slots[i].v); draw(); };
 }
 
@@ -179,7 +181,10 @@ function dataFile(){
     else rep(k,(body[k]||body[/GRAD/.test(k)?'P':/^FAC/.test(k)?'F':'L'])(S.data[k])); }
   return out.replace(/window\.SITE_UPDATED = ".*?";/,`window.SITE_UPDATED = "${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}";`);
 }
-function htmlFile(){ let o=srcHtml; Object.keys(S.slot).map(Number).filter(i=>!slots[i].lost).sort((a,b)=>slots[b].start-slots[a].start).forEach(i=>{ const s=slots[i], v=s.kind==='link'?S.slot[i].replace(/"/g,'%22'):S.slot[i]; o=o.slice(0,s.start)+v+o.slice(s.end); }); return o; }
+function htmlFile(){ let o=srcHtml; Object.keys(S.slot).map(Number).filter(i=>!slots[i].lost).sort((a,b)=>slots[b].start-slots[a].start).forEach(i=>{ const s=slots[i], v=s.kind==='link'?S.slot[i].replace(/"/g,'%22'):S.slot[i]; o=o.slice(0,s.start)+v+o.slice(s.end); });
+  // AI 와 검색엔진이 읽을 글: 사진과 단추를 뺀 목록 내용을 auto 구역에 적어 둡니다
+  D.getElementById('q').value=''; D.getElementById('yr').value=''; W.drawAll(); mode();
+  return o.replace(AUTO,(m,id)=>{ const c=D.getElementById(id).cloneNode(true); c.querySelectorAll('img,button,.pics,.g').forEach(e=>e.remove()); c.querySelectorAll('*').forEach(e=>{ e.removeAttribute('data-item'); if(e.classList.contains('e-sel')) e.classList.remove('e-sel'); if(!e.className) e.removeAttribute('class'); }); return `<!--auto:${id}-->\n${c.innerHTML.replace(/<\/(article|li|section|a)>/g,'$&\n').trim()}\n<!--/auto-->`; }); }
 const T=[...Array(256)].map((_,n)=>{ for(let k=0;k<8;k++) n=n&1?0xEDB88320^(n>>>1):n>>>1; return n>>>0; });
 const crc=b=>{ let c=-1; for(const x of b) c=T[(c^x)&255]^(c>>>8); return (c^-1)>>>0; };
 function zip(list){

@@ -4,10 +4,13 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+// 첨자: _3 또는 _{..} 는 아래, ^{..} 는 위
+const sub = s => esc(s).replace(/_\{([^{}]+)\}|_(\d+(?:\.\d+)?)/g,(m,a,b)=>'<sub>'+(a||b)+'</sub>').replace(/\^\{([^{}]+)\}/g,'<sup>$1</sup>');
+const plain = s => s.replace(/[_^]\{([^{}]+)\}|_(?=\d)/g,'$1');
 const pic = n => (window.PREVIEW && PREVIEW[n]) || 'img/'+n;   // PREVIEW 는 수정용 페이지에서만 씁니다
 // 구성원, 장비
-const person = key => ({photo:i,name:n,role:r,text:t,email:m},k) => `<article data-item="${key}.${k}"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"><h3>${esc(n)}</h3>${r?`<small>${esc(r)}</small>`:''}${t?`<p>${esc(t)}</p>`:''}${m?`<a href="mailto:${m}">${m}</a>`:''}</article>`;
-const gear = key => ({photo:i,name:n,text:t},k) => `<article data-item="${key}.${k}"><div class="g"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"></div><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`;
+const person = key => ({photo:i,name:n,role:r,text:t,email:m},k) => `<article data-item="${key}.${k}"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"><h3>${esc(n)}</h3>${r?`<small>${esc(r)}</small>`:''}${t?`<p>${sub(t)}</p>`:''}${m?`<a href="mailto:${m}">${m}</a>`:''}</article>`;
+const gear = key => ({photo:i,name:n,text:t},k) => `<article data-item="${key}.${k}"><div class="g"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"></div><h3>${sub(n)}</h3><p>${sub(t)}</p></article>`;
 const drawPeople = () => {
   $('grad').innerHTML = GRADUATES.map(person('GRADUATES')).join(''); $('under').innerHTML = UNDERGRADUATES.map(person('UNDERGRADUATES')).join('');
   $('gearE').innerHTML = FACILITIES_EXPERIMENTAL.map(gear('FACILITIES_EXPERIMENTAL')).join(''); $('gearC').innerHTML = FACILITIES_COMPUTATIONAL.map(gear('FACILITIES_COMPUTATIONAL')).join('');
@@ -17,10 +20,10 @@ const drawPeople = () => {
 
 // 소식
 const drawNews = () => {
-$('newsList').innerHTML = NEWS.map((m,a) => `<section class="month"><h2>${m.month}</h2><div>${m.items.map((it,b) => `<article data-item="NEWS.${a}.${b}"><p>${esc(it.text)}</p>${it.photos.length?`<div class="pics">${it.photos.map(p=>`<button type="button" aria-label="Enlarge photo"><img src="${pic(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>`).join('');
+$('newsList').innerHTML = NEWS.map((m,a) => `<section class="month"><h2>${m.month}</h2><div>${m.items.map((it,b) => `<article data-item="NEWS.${a}.${b}"><p>${sub(it.text)}</p>${it.photos.length?`<div class="pics">${it.photos.map(p=>`<button type="button" aria-label="Enlarge photo"><img src="${pic(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>`).join('');
 // 홈의 Latest news: data.js 에서 home 이 붙은 소식을 위에서부터 3개
 const latest = NEWS.flatMap((m,a) => m.items.map((i,b)=>({...i,month:m.month,key:a+'.'+b})).filter(i=>i.home)).slice(0,3);
-$('homeNews').innerHTML = latest.map(n => `<a href="#news" data-item="NEWS.${n.key}"><img src="${pic(n.home)}" alt="" loading="lazy"><small>${n.month}</small><p>${esc(n.text)}</p></a>`).join('');
+$('homeNews').innerHTML = latest.map(n => `<a href="#news" data-item="NEWS.${n.key}"><img src="${pic(n.home)}" alt="" loading="lazy"><small>${n.month}</small><p>${sub(n.text)}</p></a>`).join('');
 };
 const box = document.createElement('dialog'); box.id='box'; box.innerHTML='<img alt="Enlarged photo"><form method="dialog"><button>Close</button></form>'; document.body.append(box);
 $('newsList').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ box.firstChild.src=b.firstChild.src; box.showModal(); } });
@@ -36,9 +39,9 @@ const drawYears = () => {
 };
 const list = () => {
   const q=$('q').value.trim().toLowerCase(), y=$('yr').value;
-  const hit=PUBS.filter(p=>(!y||p.year===y)&&(!q||(p.title+p.authors+p.journal+p.year).toLowerCase().includes(q)));
+  const hit=PUBS.filter(p=>(!y||p.year===y)&&(!q||plain(p.title+' '+p.authors+' '+p.journal+' '+p.year).toLowerCase().includes(q)));
   $('count').textContent = hit.length+(hit.length===1?' article':' articles');
-  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li data-item="PUBS.${PUBS.indexOf(p)}"><h3>${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:esc(p.title)}</h3><p>${bold(esc(p.authors))}</p><p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p></li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
+  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li data-item="PUBS.${PUBS.indexOf(p)}"><h3>${p.link?`<a href="${esc(p.link)}">${sub(p.title)}</a>`:sub(p.title)}</h3><p>${bold(esc(p.authors))}</p><p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p></li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
 };
 $('q').addEventListener('input',list); $('yr').addEventListener('change',list);
 window.drawAll = () => { drawPeople(); drawNews(); drawYears(); list(); };

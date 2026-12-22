@@ -13,7 +13,10 @@
      - 글자는 작은따옴표나 큰따옴표로 감싸고, 항목 끝에는 쉼표(,)를 붙입니다.
      - 따옴표 안에 같은 따옴표를 쓰려면 앞에 \ 를 붙입니다.  예) "He said \"hi\""
      - 사진은 img 폴더에 올린 뒤 파일 이름만 적습니다. 대소문자까지 같아야 합니다.
+     - 첨자는 이렇게 적습니다.  아래: Mg_3Bi_2, Al_{0.5}  위: Fe^{3+}, cm^{-1}
      - 화면이 비어 보이면 대개 쉼표나 따옴표가 빠진 것입니다.
+     - 이 파일을 직접 고쳐도 화면은 바로 바뀝니다. 다만 AI 와 검색엔진이 읽는 글(index.html 의 auto 구역)은
+       수정용 페이지(edit.html)에서 저장한 파일을 올려야 함께 갱신됩니다.
    ========================================================================== */
 
 
@@ -262,7 +265,7 @@ window.PUBS = [
 
   /* ---------- Under review ---------- */
   { year: "Under review",
-    title: "Bi-content-dependent evolution of Mg3Bi2 particles and its effect on microstructure and tensile properties of high-speed-extruded Mg-Bi-Al alloys",
+    title: "Bi-content-dependent evolution of Mg_3Bi_2 particles and its effect on microstructure and tensile properties of high-speed-extruded Mg-Bi-Al alloys",
     authors: "G. W. An, T. H. H. Nguyen, W. Cho, I. Han, J. H. Ha, H. Yu, and S. H. Park",
     journal: "Journal of Materials Research and Technology",
     link: "" },
@@ -279,7 +282,7 @@ window.PUBS = [
 
   /* ---------- In press ---------- */
   { year: "In press",
-    title: "Energy-dependent corrosion transition of NiCr20 in molten salts revealed by in situ X-ray nanotomography",
+    title: "Energy-dependent corrosion transition of NiCr_20 in molten salts revealed by in situ X-ray nanotomography",
     authors: "I. Han, R. G. Deokar, A. R. Ballesteros, R. Gakhar, G. P. Horne, X. Xiao, and S. K. Gill",
     journal: "npj Materials Degradation, accepted",
     link: "" },
@@ -313,7 +316,7 @@ window.PUBS = [
     journal: "Materials & Design, 267, 116325",
     link: "https://www.sciencedirect.com/science/article/pii/S0264127526008981?via%3Dihub" },
   { year: "2026",
-    title: "Mechanistic transition of stainless steel 304L corrosion in MgCl2 phase change material across short and long-term thermal cycling",
+    title: "Mechanistic transition of stainless steel 304L corrosion in MgCl_2 phase change material across short and long-term thermal cycling",
     authors: "D. Dhakal, S. Pennell, M. Van Winkle, K. Pokharel, Y. Zhao, E. M. Resendiz, I. Han, J. Mangum, A. Kiss, K. Rippy, K. Jungjohann, J. Vidal, and S. K. Gill",
     journal: "Corrosion Science, 269, 113958",
     link: "https://www.sciencedirect.com/science/article/pii/S0010938X26003677" },
@@ -333,7 +336,7 @@ window.PUBS = [
     journal: "Energy Storage Materials, 88, 105111",
     link: "https://www.sciencedirect.com/science/article/pii/S2405829726002448?dgcid=coauthor" },
   { year: "2026",
-    title: "Exploring iodide-mediated corrosion in NiCr20 alloys",
+    title: "Exploring iodide-mediated corrosion in NiCr_20 alloys",
     authors: "I. Han, A. R. Ballesteros, K. Kisslinger, and S. K. Gill",
     journal: "Journal of Nuclear Materials, 622, 156402",
     link: "https://www.sciencedirect.com/science/article/pii/S0022311525007950" },
@@ -355,7 +358,7 @@ window.PUBS = [
 
   /* ---------- 2023 ---------- */
   { year: "2023",
-    title: "The mechanism of Al13Fe4 formation and growth on Al3Ti during solidification revealed by electron backscattered diffraction and in situ synchrotron X-ray radiography",
+    title: "The mechanism of Al_13Fe_4 formation and growth on Al_3Ti during solidification revealed by electron backscattered diffraction and in situ synchrotron X-ray radiography",
     authors: "S. Feng, Z. Lin, W. Du, I. Han, A. Lui, X. Zhou, P. R. Shearing. P. S. Grant, and E. Liotti",
     journal: "Materials & Design, 232, 112110",
     link: "https://www.sciencedirect.com/science/article/pii/S0264127523005257" },
@@ -405,12 +408,12 @@ window.PUBS = [
 
   /* ---------- 2018 ---------- */
   { year: "2018",
-    title: "Accessing ternary magnetic chalcogenides with solvothermal synthesis: KFeS2 and KFe2S3",
+    title: "Accessing ternary magnetic chalcogenides with solvothermal synthesis: KFeS_2 and KFe_2S_3",
     authors: "I. Han, Z. Jiang, C. dela Cruz, H. Zhang, H. Sheng, A. Bhutani, D.J. Miller, and D.P. Shoemaker",
     journal: "Journal of Solid State Chemistry, 260, 1-6",
     link: "https://www.sciencedirect.com/science/article/pii/S0022459618300100" },
   { year: "2018",
-    title: "On the kinetic and equilibrium shapes of icosahedral Al71Pd19Mn10 quasicrystals",
+    title: "On the kinetic and equilibrium shapes of icosahedral Al_71Pd_19Mn_10 quasicrystals",
     authors: "N. Senabulya, X. Xiao, I. Han, and A.J. Shahani",
     journal: "Scripta Materialia, 146, 218-221",
     link: "https://www.sciencedirect.com/science/article/pii/S1359646217306966" },
