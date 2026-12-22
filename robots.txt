@@ -1,0 +1,5 @@
+# 검색엔진과 AI 가 홈페이지를 읽도록 허용합니다. 수정용 페이지만 제외합니다.
+User-agent: *
+Disallow: /edit.html
+
+Sitemap: https://mdl-page.github.io/sitemap.xml

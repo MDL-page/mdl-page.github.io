@@ -8,6 +8,7 @@
     [홈 4] 연구 주제 4칸     [홈 5] 연구 방법       [홈 6] 대표 논문 4편
     [홈 7] 연구실 가치       [연구] 연구 주제 설명  [구성원] 교수님 소개와 이력
     [연락처] 주소와 호실     [맨 아래] 하단 정보
+  auto 로 표시된 구역은 js/data.js 내용을 AI 와 검색엔진이 읽도록 자동으로 적어 둔 것입니다. 직접 고치지 마세요.
   각 페이지 맨 위 사진: class="banner" 줄의 img/파일이름 을 바꾸면 됩니다.
 ===================================================================== -->
 <head>
@@ -15,6 +16,13 @@
 <title>Microstructure Design Laboratory</title>
 <meta name="claude:search" content="Website of the Microstructure Design Laboratory (MDL) at Kyungpook National University. Opens on a full-screen linear accelerator render whose focus travels down the tube as you scroll, then research areas, news, publications, members, facilities and contact. White pages, copper accents, large photographs, thin vertical guide lines.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 검색엔진과 AI 에 보이는 소개. 연구 방향이나 연락처가 바뀌면 함께 고치세요 -->
+<meta name="description" content="Microstructure Design Laboratory (MDL) at Kyungpook National University, led by Prof. Insung Han. We study metal solidification, materials in extreme conditions and metal 3D printing with in situ synchrotron X-ray imaging and computer vision.">
+<link rel="canonical" href="https://mdl-page.github.io/">
+<meta property="og:title" content="Microstructure Design Laboratory, Kyungpook National University">
+<meta property="og:description" content="Microstructure Design Laboratory (MDL) at Kyungpook National University, led by Prof. Insung Han. We study metal solidification, materials in extreme conditions and metal 3D printing with in situ synchrotron X-ray imaging and computer vision.">
+<meta property="og:image" content="https://mdl-page.github.io/img/banner-research.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchOrganization", "name": "Microstructure Design Laboratory", "alternateName": ["MDL@KNU", "MDL"], "url": "https://mdl-page.github.io/", "description": "Microstructure Design Laboratory (MDL) at Kyungpook National University, led by Prof. Insung Han. We study metal solidification, materials in extreme conditions and metal 3D printing with in situ synchrotron X-ray imaging and computer vision.", "email": "insung@knu.ac.kr", "telephone": "+82-53-950-7821", "address": {"@type": "PostalAddress", "streetAddress": "Engineering Building 3, 80 Daehak-ro, Buk-gu", "addressLocality": "Daegu", "postalCode": "41566", "addressCountry": "KR"}, "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Kyungpook National University"}, "founder": {"@type": "Person", "name": "Insung Han", "jobTitle": "Assistant Professor", "sameAs": "https://scholar.google.com/citations?user=PzqHyVgAAAAJ"}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/site.css">
@@ -105,7 +113,11 @@
 
   <section class="wrap block">
     <div class="head"><h2>Latest news</h2><a class="more" href="#news">All news</a></div>
-    <div class="three" id="homeNews"></div>
+    <div class="three" id="homeNews"><!--auto:homeNews-->
+<a href="#news"><small>November 2026</small><p>Our group successfully carried out its first overseas synchrotron experiment at the 18-ID beamline of NSLS-II, Brookhaven National Laboratory!</p></a>
+<a href="#news"><small>October 2026</small><p>Our new graduate student, Anthony, has successfully completed his first synchrotron experiment.</p></a>
+<a href="#news"><small>October 2026</small><p>Members of the MDL lab presented their research across various sessions at the conference.</p></a>
+<!--/auto--></div>
   </section>
 
   <!-- [홈 6] 대표 논문 4편. 직접 고른 목록이라 자동으로 바뀌지 않습니다. 첫 칸(lead)은 그림 없는 강조 칸 -->
@@ -114,7 +126,7 @@
       <div class="head"><h2>Selected publications</h2><a class="more" href="#publications">All publications</a></div>
       <div class="cards">
         <a class="lead" href="http://journals.aps.org/prl/abstract/10.1103/bsbs-rryl"><small>Physical Review Letters · 2025</small><h3>Defect-free growth of decagonal quasicrystals around obstacles</h3><p>Featured in Physics and Physics Today</p></a>
-        <a href="https://www.sciencedirect.com/science/article/pii/S0022311525007950"><img src="img/fig-iodide.jpg" alt="Schematic of iodide salt corrosion in a NiCr20 alloy" loading="lazy"><small>Journal of Nuclear Materials · 2026</small><h3>Exploring iodide-mediated corrosion in NiCr20 alloys</h3></a>
+        <a href="https://www.sciencedirect.com/science/article/pii/S0022311525007950"><img src="img/fig-iodide.jpg" alt="Schematic of iodide salt corrosion in a NiCr20 alloy" loading="lazy"><small>Journal of Nuclear Materials · 2026</small><h3>Exploring iodide-mediated corrosion in NiCr<sub>20</sub> alloys</h3></a>
         <a href="https://www.sciencedirect.com/science/article/pii/S1359645423007516"><img src="img/fig-hottear.jpg" alt="Hot tears nucleating, growing and coalescing" loading="lazy"><small>Acta Materialia · 2024</small><h3>Revealing hot tear formation dynamics in Al-Cu alloys with X-ray radiography</h3></a>
         <a href="https://www.nature.com/articles/s41467-021-26070-9"><img src="img/fig-collision.jpg" alt="Two quasicrystal grains colliding, side and top views" loading="lazy"><small>Nature Communications · 2021</small><h3>Formation of a single quasicrystal upon collision of multiple grains</h3></a>
       </div>
@@ -162,7 +174,79 @@
   <div class="banner" style="--i:url(../img/fig-kfes.jpg)"><div class="wrap"><h1>Publications</h1><p>Journal articles from the group and Prof. Insung Han.</p></div></div>
   <section class="wrap block">
     <div class="tools"><label>Search<input id="q" type="search" placeholder="Title, author or journal" autocomplete="off"></label><label>Year<select id="yr"></select></label><p id="count" role="status"></p><a class="more" href="https://scholar.google.com/citations?user=PzqHyVgAAAAJ">Google Scholar</a></div>
-    <div id="pubs"></div>
+    <div id="pubs"><!--auto:pubs-->
+<section class="yr"><h2>Under review</h2><ol><li><h3>Bi-content-dependent evolution of Mg<sub>3</sub>Bi<sub>2</sub> particles and its effect on microstructure and tensile properties of high-speed-extruded Mg-Bi-Al alloys</h3><p>G. W. An, T. H. H. Nguyen, <b>W. Cho</b>, <b>I. Han</b>, J. H. Ha, H. Yu, and S. H. Park</p><p><em>Journal of Materials Research and Technology</em></p></li>
+<li><h3>Machine-Learning-Assisted Morphology Mapping of CTAB-Directed Mesoporous Silica with Liquid-Phase TEM Insights into Growth</h3><p>H. Xiong, S. Yu, X. Zhang, W. Yin, X. Wu, S. Cheng, J. Xiang, J. Duan, H. Xiang, J. Ren, <b>I. Han</b>, M. Gu, J. Kim, N. Cheng, B. Ge, D. Tang, Q. Zhang, and X. Song</p><p><em>Small Methods</em></p></li>
+<li><h3>Pore topology-guided strain accommodation in silicon anodes revealed by quantitative visualization of lithiation dynamics</h3><p>Y. Tang, X. Wu, X. Zhang, L. Qin, D. Yang, X. Hui, S. Cheng, H. Xiang, J. Ren, Z. Sun, J. Pan, S. Ju, <b>I. Han</b>, Y. Seong, J. Kim, C. Zhang, Q. Zhang, and X. Song</p><p><em>ACS Nano</em></p></li>
+</ol></section>
+<section class="yr"><h2>In press</h2><ol><li><h3>Energy-dependent corrosion transition of NiCr<sub>20</sub> in molten salts revealed by in situ X-ray nanotomography</h3><p><b>I. Han</b>, R. G. Deokar, A. R. Ballesteros, R. Gakhar, G. P. Horne, X. Xiao, and S. K. Gill</p><p><em>npj Materials Degradation, accepted</em></p></li>
+<li><h3><a href="https://pubs.rsc.org/nr/article/doi/10.1039/d6nr03330j/1388343/Three-dimensional-pore-heterogeneity-in-functional">Three-Dimensional Imaging and Quantitative Microstructural Analysis of Functional 2D Membranes</a>
+</h3><p>J. Xiang, X. Zhang, M. Guan, J. Ren, L. Zhang, Y. Tang, A. Sumboja, W. Ping, J. Kim, <b>I. Han</b>, S. Yu, X. Feng, W. Yin, H. Xiang, and X. Song</p><p><em>Nanoscale, in press</em></p></li>
+</ol></section>
+<section class="yr"><h2>2027</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S2468606926002741">Ga-Based Liquid Metals for Adaptive Battery Anodes: Dynamic Structural Recovery and Interfacial Regulation</a>
+</h3><p>J. Ren, X. Wu, Q. Wang, J. Zhang, Q. Wu, P. Li, Y. Gui, C. Luo, J. Xiang, J. Kim, <b>I. Han</b>, and X. Song</p><p><em>Materials Today Energy, 63, 102461</em></p></li>
+</ol></section>
+<section class="yr"><h2>2026</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0925838826063528">Surface-associated shrinkage porosity in Fe-containing Al-Cu alloys revealed by in situ synchrotron X-ray tomography</a>
+</h3><p><b>W. Cho</b>, <b>W. Cho</b>, P. Schevchenko, <b>Y. Youn</b>, R. Jin, X. Song, E. Liotti, P. S. Grant, and <b>I. Han</b></p><p><em>Journal of Alloys and Compounds, 1087, 192282</em></p></li>
+<li><h3><a href="https://pubs.acs.org/ancac3/article/doi/10.1021/acsnano.6c05813/5405027/Bypassing-Lattice-Registry-A-Nonepitaxial-Paradigm">Bypassing Lattice Registry: A Non-epitaxial Paradigm for Constructing Hierarchical Heteroarchitectures</a>
+</h3><p>H. Xiong, M. Li, X. Zhang, D. Yang, X. Wu, S. Cheng, J. Xiang, Y. Fu, H. Xiang, J. Ren, Y. Wang, B. Ge, C. Song, <b>I. Han</b>, Y. Seong, J. Kim, Z. Ou, Q. Zhang, and X. Song</p><p><em>ACS Nano, 20, 24671-24684</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0264127526008981?via%3Dihub">Thermal Cycling-Driven Microstructural Changes of Eutectic Al–Si Phase Change Materials in SS304 Containers Revealed by Multi-Modal Imaging</a>
+</h3><p><b>I. Han</b>, J. S. Mangum, Y. Zhao, A. Michelson, A. Pattammattel, B. Layne, and S. K. Gill</p><p><em>Materials &amp; Design, 267, 116325</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0010938X26003677">Mechanistic transition of stainless steel 304L corrosion in MgCl<sub>2</sub> phase change material across short and long-term thermal cycling</a>
+</h3><p>D. Dhakal, S. Pennell, M. Van Winkle, K. Pokharel, Y. Zhao, E. M. Resendiz, <b>I. Han</b>, J. Mangum, A. Kiss, K. Rippy, K. Jungjohann, J. Vidal, and S. K. Gill</p><p><em>Corrosion Science, 269, 113958</em></p></li>
+<li><h3><a href="https://powdermat.org/journal/view.php?number=1753">X-ray imaging of solid-state sintering and laser powder bed fusion: A review of process monitoring and defect evolution</a>
+</h3><p><b>W. Cho</b>, <b>W. Cho</b>, S. Park, D. Son, and <b>I. Han</b></p><p><em>Journal of Powder Materials, 33, 145-158</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0021979726008520">Unveiling metastable intermediates of block copolymer self-assembly in colloids via graphene liquid cell imaging</a>
+</h3><p>H. Xiong, J. Xiang, X. Zhang, S. Cheng, Y. Zhang, J. Wang, J. Duan, W. Yin, T. Xu, H. Xiang, <b>I. Han</b>, J. Kim, and X. Song</p><p><em>Journal of Colloid and Interface Science, 720, 140675</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S2405829726002448?dgcid=coauthor">Unlocking Anode-Free Battery Performance: AI-Enhanced Electron Microscopy for Deciphering Layered Cathode Interfaces</a>
+</h3><p>X. Wu, J. Ren. X. Zhang, F. Baskoro, H. Xiong, Y. Tang, J. Xiang, J. Kim, N. Cheng, B. Ge, A. Sumboja, W. Jiunn, J. Pan, Z. Sun, J. Gu, <b>I. Han</b>, Q. Zhang, Y. Yao, Q. Zhang, S. Ning, X. Song</p><p><em>Energy Storage Materials, 88, 105111</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0022311525007950">Exploring iodide-mediated corrosion in NiCr<sub>20</sub> alloys</a>
+</h3><p><b>I. Han</b>, A. R. Ballesteros, K. Kisslinger, and S. K. Gill</p><p><em>Journal of Nuclear Materials, 622, 156402</em></p></li>
+</ol></section>
+<section class="yr"><h2>2025</h2><ol><li><h3><a href="http://journals.aps.org/prl/abstract/10.1103/bsbs-rryl">Defect-free growth of decagonal quasicrystals around obstacles</a>
+</h3><p>K. L. Wang, <b>I. Han</b>, D. Fijan, A. J. Shahani, and S. C. Glotzer</p><p><em>Physical Review Letters, 135, 166203</em> · Featured in <a href="https://physics.aps.org/articles/v18/171">Physics</a>
+ and <a href="https://physicstoday.aip.org/news/a-quasicrystal-engulfs-obstacles-to-grow-without-defects#ref3">Physics Today</a>
+</p></li>
+</ol></section>
+<section class="yr"><h2>2024</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S1359645423007516">Revealing hot tear formation dynamics in Al-Cu alloys with X-ray radiography</a>
+</h3><p><b>I. Han</b>, S. Feng, F. Wilde, P.S. Grant, and E. Liotti</p><p><em>Acta Materialia, 262, 119421</em></p></li>
+</ol></section>
+<section class="yr"><h2>2023</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0264127523005257">The mechanism of Al<sub>13</sub>Fe<sub>4</sub> formation and growth on Al<sub>3</sub>Ti during solidification revealed by electron backscattered diffraction and in situ synchrotron X-ray radiography</a>
+</h3><p>S. Feng, Z. Lin, W. Du, <b>I. Han</b>, A. Lui, X. Zhou, P. R. Shearing. P. S. Grant, and E. Liotti</p><p><em>Materials &amp; Design, 232, 112110</em></p></li>
+<li><h3><a href="https://iopscience.iop.org/article/10.1088/1757-899X/1281/1/012065/meta">Tracking the evolution of hot tears in Aluminium alloys using high-speed X-ray imaging</a>
+</h3><p><b>I. Han</b>, S. Feng, A. Lui, F. Wilde, P.S. Grant, and E. Liotti</p><p><em>IOP conference series: Materials Science and Engineering, 1281, 012065</em></p></li>
+</ol></section>
+<section class="yr"><h2>2022</h2><ol><li><h3><a href="https://www.mdpi.com/2075-4701/12/3/395">Investigating metal solidification with X-ray imaging</a>
+</h3><p>S. Feng, <b>I. Han</b>, A. Lui, R. Vincent, G. Ring, P. S. Grant, and E. Liotti</p><p><em>Metals, 12, 1-19</em></p></li>
+</ol></section>
+<section class="yr"><h2>2021</h2><ol><li><h3><a href="https://www.nature.com/articles/s41467-021-26070-9">Formation of a single quasicrystal upon collision of multiple grains</a>
+</h3><p><b>I. Han</b>, K.L. Wang, A.T. Cadotte, X. Xiao, Z. Xi, H. Parsamehr, S.C. Glotzer, and A.J. Shahani</p><p><em>Nature Communications, 12, 5790</em></p></li>
+</ol></section>
+<section class="yr"><h2>2020</h2><ol><li><h3><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.125.195503">Dynamic observation of dendritic quasicrystal growth via laser-induced solid-state transformation</a>
+</h3><p><b>I. Han</b>, J.T. Mckeown, L. Tang, C-Z. Wang, H. Parsamehr, Z. Xi, Y-R. Lu, M.J. Kramer, and A.J. Shahani</p><p><em>Physical Review Letters, 125, 195503</em></p></li>
+<li><h3><a href="https://doi.org/10.1107/S1600577520004567">Versatile compact heater design for in situ nano-tomography by transmission X-ray microscopy</a>
+</h3><p>S. Antonelli, A. Ronne, <b>I. Han</b>, M. Ge, B.H. Layne, A.J. Shahani, K. Iwamatsu, J.F. Wiegart, S.L. Hulbert, W-K. Lee, Y.K. Chen-Wiegart, and X. Xiao</p><p><em>Journal of Synchrotron Radiation, 27, 746-752</em></p></li>
+</ol></section>
+<section class="yr"><h2>2019</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S2589152919302285">Thermal spray coating of Al-Cu-Fe quasicrystals: dynamic observations and surface properties</a>
+</h3><p>H. Parsamehr, T-S. Chen, D-S. Wang, M-S. Leu, <b>I. Han</b>, Z.Xi, A-P. Tsai, A.J. Shahani, and C-H. Lai</p><p><em>Materialia, 8, 100432</em></p></li>
+<li><h3><a href="https://journals.iucr.org/a/issues/2019/02/00/gv5001/index.html">A side-by-side comparison of the solidification dynamics of quasicrystalline and approximant phases in the Al-Co-Ni system</a>
+</h3><p><b>I. Han</b>, X. Xiao, H. Sun, and A.J. Shahani</p><p><em>Acta Crystallographica, A75, 281-296</em></p></li>
+</ol></section>
+<section class="yr"><h2>2018</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0022459618300100">Accessing ternary magnetic chalcogenides with solvothermal synthesis: KFeS<sub>2</sub> and KFe<sub>2</sub>S<sub>3</sub></a>
+</h3><p><b>I. Han</b>, Z. Jiang, C. dela Cruz, H. Zhang, H. Sheng, A. Bhutani, D.J. Miller, and D.P. Shoemaker</p><p><em>Journal of Solid State Chemistry, 260, 1-6</em></p></li>
+<li><h3><a href="https://www.sciencedirect.com/science/article/pii/S1359646217306966">On the kinetic and equilibrium shapes of icosahedral Al<sub>71</sub>Pd<sub>19</sub>Mn<sub>10</sub> quasicrystals</a>
+</h3><p>N. Senabulya, X. Xiao, <b>I. Han</b>, and A.J. Shahani</p><p><em>Scripta Materialia, 146, 218-221</em></p></li>
+</ol></section>
+<section class="yr"><h2>2017</h2><ol><li><h3><a href="https://www.nature.com/articles/s41598-017-17821-0">Probing the growth and melting pathways of a decagonal quasicrystal in real-time</a>
+</h3><p><b>I. Han</b>, X. Xiao, and A.J. Shahani</p><p><em>Scientific Reports, 7, 17407</em></p></li>
+</ol></section>
+<section class="yr"><h2>2014</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0009261414002814">Polyol synthesis of silver nanostructures: Inducing the growth of nanowires by a heat-up process</a>
+</h3><p>G-H. Lim, S. Lee, <b>I. Han</b>, S. Bok, J. Lee, J. Nam, J. Cho, and B. Lim</p><p><em>Chemical Physics Letters, 602, 10-15</em></p></li>
+</ol></section>
+<section class="yr"><h2>2013</h2><ol><li><h3><a href="https://www.sciencedirect.com/science/article/pii/S0009261413003692">Aqueous-phase synthesis of silver nanoplates: Enhancing lateral growth via a heat-up process</a>
+</h3><p>G-H. Lim, <b>I. Han</b>, T. Yu, and B. Lim</p><p><em>Chemical Physics Letters, 568-569, 135-139</em></p></li>
+</ol></section>
+<!--/auto--></div>
   </section>
 </div>
 
@@ -177,22 +261,136 @@
     <div class="cv"><div><h3>Professional experience</h3><ul><li><b>2025 – present</b>Assistant Professor, Kyungpook National University</li><li><b>2025</b>Staff Scientist, Brookhaven National Laboratory</li><li><b>2023 – 2025</b>Research Associate, Brookhaven National Laboratory</li><li><b>2020 – 2023</b>Postdoctoral Research Assistant, Oxford University</li></ul></div>
     <div><h3>Education</h3><ul><li><b>2017 – 2020</b>Ph.D., University of Michigan, Ann Arbor</li><li><b>2015 – 2016</b>M.S., University of Illinois Urbana-Champaign</li><li><b>2009 – 2015</b>B.S., Sungkyunkwan University</li></ul></div></div></div>
   </section>
-  <section class="wrap block"><h2>Graduate students</h2><div class="people" id="grad"></div></section>
-  <section class="wrap block"><h2>Undergraduate students</h2><div class="people" id="under"></div></section>
-  <section class="wrap block"><h2>Alumni</h2><ul class="plain" id="alumni"></ul></section>
+  <section class="wrap block"><h2>Graduate students</h2><div class="people" id="grad"><!--auto:grad-->
+<article><h3>Makachi Nchekwube</h3><small>Ph.D. student</small><p>Anthony’s research focuses on leveraging in-situ X-ray characterization to uncover the fundamental mechanisms governing microstructural evolution during processing. He likes night and early morning jogging.</p><a href="mailto:makachi@knu.ac.kr">makachi@knu.ac.kr</a>
+</article>
+<article><h3>Wonjun Cho (조원준)</h3><small>Master’s student</small><p>His research focuses on investigating solidification mechanisms through in situ solidification experiments and quantitative analysis of 2D and 3D microstructure images. In his free time, he enjoys playing games and going to karaoke with friends.</p><a href="mailto:wonjun@knu.ac.kr">wonjun@knu.ac.kr</a>
+</article>
+<article><h3>Woobin Cho (조우빈)</h3><small>Master’s student</small><p>He is particularly interested in developing material characterization methods through image analysis. He aims to become an expert in data-driven materials research.</p><a href="mailto:binjin@knu.ac.kr">binjin@knu.ac.kr</a>
+</article>
+<article><h3>Woosol Choi (최우솔)</h3><small>Integrated B.S.–M.S. program, fourth year</small><p>He aspires to learn how to leverage in situ X-ray analysis to uncover the hidden mechanisms of microstructural evolution.</p><a href="mailto:thf6401@knu.ac.kr">thf6401@knu.ac.kr</a>
+</article>
+<!--/auto--></div></section>
+  <section class="wrap block"><h2>Undergraduate students</h2><div class="people" id="under"><!--auto:under-->
+<article><h3>Jaeik Jung (정재익)</h3><small>Third year</small><p>He is interested in controlling microstructural properties and improving performance through process condition control and data analysis. In his free time, he enjoys watching variety shows and going to karaoke.</p><a href="mailto:jaeik1109@knu.ac.kr">jaeik1109@knu.ac.kr</a>
+</article>
+<article><h3>Minhyuk Lim (임민혁)</h3><small>Fourth year</small><p>Minhyuk is a fourth-year undergraduate student majoring in Nano &amp; Advanced Materials Science and Engineering at Kyungpook National University. His research focuses on linking microstructure to material properties using explainable statistical models.</p><a href="mailto:preudpreed@knu.ac.kr">preudpreed@knu.ac.kr</a>
+</article>
+<article><h3>Minhyeok Lim (임민혁)</h3><small>Third year</small><p>He is interested in designing and developing high-performance materials for practical applications through experiments and data analysis. In his free time, he enjoys watching baseball or walking with his dog.</p><a href="mailto:mh812836@knu.ac.kr">mh812836@knu.ac.kr</a>
+</article>
+<article><h3>Dohyeon Park (박도현)</h3><small>Third year</small><p>He is interested in understanding and analyzing the mechanisms that govern microstructural evolution. In his free time, he enjoys watching horror movies or playing table tennis.</p><a href="mailto:pdh1787@knu.ac.kr">pdh1787@knu.ac.kr</a>
+</article>
+<article><h3>Ahyeon Kwon (권아현)</h3><small>Third year</small><p>She is interested in understanding how heat treatment and processing conditions influence the microstructural evolution and mechanical properties of metallic materials. In her free time, she enjoys watching TV dramas.</p><a href="mailto:gah2523@knu.ac.kr">gah2523@knu.ac.kr</a>
+</article>
+<article><h3>Hobanwoo (호반우)</h3></article>
+<!--/auto--></div></section>
+  <section class="wrap block"><h2>Alumni</h2><ul class="plain" id="alumni"><!--auto:alumni-->
+<li>Young-A Youn, Undergraduate Researcher</li>
+<li>Donghwan Son, Undergraduate Researcher</li>
+<!--/auto--></ul></section>
 </div>
 
 <!-- 소식 페이지: 목록은 js/data.js 의 [2] -->
 <div class="view" data-view="news" hidden>
   <div class="banner" style="--i:url(../img/news-5.jpg)"><div class="wrap"><h1>News</h1><p>Beamtimes, conferences and life in the lab.</p></div></div>
-  <section class="wrap block" id="newsList"></section>
+  <section class="wrap block" id="newsList"><!--auto:newsList-->
+<section class="month"><h2>November 2026</h2><div><article><p>Our group successfully carried out its first overseas synchrotron experiment at the 18-ID beamline of NSLS-II, Brookhaven National Laboratory!</p></article>
+<article><p>Ahyeon joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+<article><p>Happy birthday to Prof. Insung Han! Thank you for your guidance and support.</p></article>
+</div></section>
+<section class="month"><h2>October 2026</h2><div><article><p>Our new graduate student, Anthony, has successfully completed his first synchrotron experiment.</p></article>
+<article><p>We attended the Fall Annual Conference of the Korean Institute of Metals and Materials.</p></article>
+<article><p>Members of the MDL lab presented their research across various sessions at the conference.</p></article>
+</div></section>
+<section class="month"><h2>September 2026</h2><div><article><p>Anthony joined the Microstructure Design Laboratory as graduate student. Welcome!</p></article>
+</div></section>
+<section class="month"><h2>August 2026</h2><div><article><p>We have been selected for the third beamtime of 2026 at the Pohang Accelerator Laboratory (PAL) and will conduct synchrotron experiments across October and November 2026.</p></article>
+<article><p>We have relocated our laboratory to Rooms 402 and 403 in Engineering Building 3. Please feel free to visit us anytime if you have any questions!</p></article>
+</div></section>
+<section class="month"><h2>July 2026</h2><div><article><p>Woobin, Woosol, and Wonjun attended the summer school held at the Pohang Accelerator Laboratory.</p></article>
+</div></section>
+<section class="month"><h2>June 2026</h2><div><article><p>We wrapped up the semester with a team dinner, welcoming Anthony who will join us as a graduate student next semester. Welcome, Anthony!</p></article>
+<article><p>Minhyeok joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+</div></section>
+<section class="month"><h2>May 2026</h2><div><article><p>Wonjun received the Best Oral Award at the Spring Meeting of the Korean Institute of Metals and Materials!</p></article>
+<article><p>On Teacher's Day, MDL members expressed their appreciation and gratitude to Prof. Insung Han!</p></article>
+<article><p>Dohyeon joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+<article><p>Our lab successfully carried out a 4-day synchrotron beamtime at the Pohang Accelerator Laboratory.</p></article>
+</div></section>
+<section class="month"><h2>April 2026</h2><div><article><p>We have been selected for the second beamtime of 2026 at the Pohang Accelerator Laboratory (PAL) and will conduct synchrotron experiments across May, June and July 2026.</p></article>
+<article><p>Our member Wonjun participated in the orientation of the Accelerator Application Support Project at PLS-II.</p></article>
+<article><p>Our research group successfully conducted its first experiment at the 7C beamline (nano-imaging beamline) of PLS-II.</p></article>
+<article><p>We attended the Spring Annual Conference of the Korean Institute of Metals and Materials.</p></article>
+<article><p>Members of the MDL lab presented their research across various sessions at the conference.</p></article>
+</div></section>
+<section class="month"><h2>March 2026</h2><div><article><p>Our member Minhyuk held a small saxophone recital for us!</p></article>
+<article><p>Our lab member, Woobin, has been selected for the department scholarship! Congratulations!</p></article>
+<article><p>Our lab has been selected for the Hyundai Motor Group Future Technology Research Program(현대자동차그룹 미래기술공모과제)! Research activities will commence in April. Congratulations!</p></article>
+<article><p>Our lab has been selected for the Accelerator Application Support Project(방사광가속기활용지원사업)! Congratulations!</p></article>
+<article><p>Jaeik joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+<article><p>We went on a picnic at the beginning of the semester.</p></article>
+</div></section>
+<section class="month"><h2>February 2026</h2><div><article><p>Woobin, our undergraduate student member, has graduated with a bachelor’s degree. Congratulations!</p></article>
+</div></section>
+<section class="month"><h2>January 2026</h2><div><article><p>We have been selected for the first beamtime of 2026 at the Pohang Accelerator Laboratory (PAL) and will conduct synchrotron experiments across March and April 2026.</p></article>
+<article><p>Minhyuk and Woosol joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+</div></section>
+<section class="month"><h2>December 2025</h2><div><article><p>Prof. Insung Han gave a presentation, and Wonjun gave a poster presentation at the Daegu–Gyeongbuk Regional Conference of The Korean Institute of Metals and Materials.</p></article>
+<article><p>We visited the Daegyeong Technology Application Division of KITECH and toured facilities equipped with metal 3D printers using DED and Powder Bed Fusion technologies.</p></article>
+<article><p>We enjoyed a team lunch with everyone from the lab.</p></article>
+<article><p>Wonjun received the Best Poster Award at the Daegu–Gyeongbuk Regional Conference of the Korean Institute of Metals and Materials.</p></article>
+</div></section>
+<section class="month"><h2>November 2025</h2><div><article><p>We successfully conducted our first synchrotron experiment at the Pohang Accelerator Laboratory.</p></article>
+<article><p>Prof. Insung Han gave a presentation at the X-ray Imaging Symposium of the Korean Society of Microscopy.</p></article>
+<article><p>We have been selected for the 15 shifts (5 days) at the National Synchrotron Light Source II and will conduct synchrotron experiments in 2026.</p></article>
+<article><p>We celebrated his birthday by expressing our appreciation to Prof. Insung Han.</p></article>
+</div></section>
+<section class="month"><h2>October 2025</h2><div><article><p>We attended the Fall Annual Conference of the Korean Institute of Metals and Materials.</p></article>
+<article><p>Prof. Insung Han delivered a presentation in the Aluminium Session at the conference.</p></article>
+</div></section>
+<section class="month"><h2>September 2025</h2><div><article><p>We have relocated our laboratory to Rooms 411 and 419 in Engineering Building 3. Please feel free to visit us anytime if you have any questions!</p></article>
+<article><p>Namjune joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!</p></article>
+</div></section>
+<section class="month"><h2>August 2025</h2><div><article><p>Younga and Minwoo joined the Microstructure Design Laboratory as undergraduate researchers. Welcome!</p></article>
+<article><p>Donghwan and Wonjun attended the Korea Particle Accelerator School, held at the Pohang Accelerator Laboratory.</p></article>
+<article><p>Wonjun, our undergraduate student member, has graduated with a bachelor’s degree. Congratulations!</p></article>
+<article><p>We went on picnic before the start of the semester.</p></article>
+</div></section>
+<section class="month"><h2>July 2025</h2><div><article><p>We have been selected for the 3rd beamtime at the Pohang Accelerator Laboratory and will conduct synchrotron experiments in November 2025.</p></article>
+</div></section>
+<section class="month"><h2>June 2025</h2><div><article><p>We visited Kyonghwah Girls' High School to introduce Materials Science and Metallurgical Engineering and conduct a bismuth crystal growth experiment.</p></article>
+<article><p>We enjoyed a team dinner with everyone from the lab.</p></article>
+</div></section>
+<section class="month"><h2>May 2025</h2><div><article><p>Donghwan and Seongheon joined the Microstructure Design Laboratory as undergraduate researchers. Welcome!</p></article>
+<article><p>We celebrated Teacher's Day by expressing our appreciation to Prof. Insung Han.</p></article>
+<article><p>We had the opportunity to revisit the Pohang Accelerator Laboratory and explore the synchrotron facilities, including the 9D beamline.</p></article>
+<article><p>Prof. Insung Han gave a presentation at the Spring Conference of the Korean Society of Heat Treatment.</p></article>
+</div></section>
+<section class="month"><h2>April 2025</h2><div><article><p>We visited the Pohang Accelerator Laboratory and explored the synchrotron facilities.</p></article>
+</div></section>
+<section class="month"><h2>March 2025</h2><div><article><p>Prof. Insung Han joined the Department of Materials Science and Metallurgical Engineering at Kyungpook National University (KNU).</p></article>
+<article><p>Woobin and Wonjun joined the Microstructure Design Laboratory as undergraduate researchers. Welcome!</p></article>
+</div></section>
+<!--/auto--></section>
 </div>
 
 <!-- 장비 페이지: 목록은 js/data.js 의 [5] -->
 <div class="view" data-view="facilities" hidden>
   <div class="banner" style="--i:url(../img/news-17.jpg)"><div class="wrap"><h1>Facilities</h1><p>We are still setting up experimental and computational facilities; this list is being updated.</p></div></div>
-  <section class="wrap block"><h2>Experimental</h2><div class="gear" id="gearE"></div></section>
-  <section class="wrap block"><h2>Computational</h2><div class="gear" id="gearC"></div></section>
+  <section class="wrap block"><h2>Experimental</h2><div class="gear" id="gearE"><!--auto:gearE-->
+<article><h3>Box furnace</h3><p>For heating materials under controlled conditions: two high-temperature units for processes above 1200 °C and one general-purpose unit for routine heat treatments.</p></article>
+<article><h3>Tube furnace</h3><p>Operates under vacuum or inert gas, suppressing the unwanted reactions that occur when specimens are exposed to air at high temperatures.</p></article>
+<article><h3>Grinding and polishing machine</h3><p>For shaping specimens through grinding and for achieving a mirror finish.</p></article>
+<article><h3>Abrasive cutter</h3><p>High-speed cutting of relatively large metal specimens.</p></article>
+<article><h3>Low speed precision cutter</h3><p>Accurate, slow-speed cutting of relatively small metal specimens.</p></article>
+<article><h3>Ultrasonic cleaner</h3><p>High-frequency sound waves in a liquid remove contaminants from small parts.</p></article>
+<!--/auto--></div></section>
+  <section class="wrap block"><h2>Computational</h2><div class="gear" id="gearC"><!--auto:gearC-->
+<article><h3>Personal workstation</h3><p>One for every graduate student: at least an Intel Core i9-14900, 64 GB DDR5, NVIDIA GeForce RTX 5060 and 2 TB SSD. All students also receive a 5 TB external drive.</p></article>
+<article><h3>Thermo-Calc with TCAL10</h3><p>Thermodynamic phase predictions and a wide range of property calculations, with the dedicated aluminum alloy database.</p></article>
+<article><h3>MATLAB</h3><p>Used in our lab primarily for image analysis.</p></article>
+<article><h3>Python</h3><p>Used in our lab primarily for image processing and data analysis.</p></article>
+<!--/auto--></div></section>
 </div>
 
 <!-- [연락처] 주소, 호실, 전화. 바꾸면 [맨 아래]도 함께 확인하세요 -->

@@ -49,6 +49,14 @@ https://mdl-page.github.io/edit.html 을 컴퓨터에서 엽니다. 홈페이지
 - 내용이 비어 보이면 방금 고친 곳의 쉼표나 따옴표가 빠졌는지 봅니다.
 - 되돌리려면 [변경 기록](https://github.com/MDL-page/mdl-page.github.io/commits/main)에서 직전 버전을 열어 내용을 다시 붙여 넣습니다.
 
+## 첨자
+
+`js/data.js` 와 수정용 페이지에서 아래첨자는 `Mg_3Bi_2`, `Al_{0.5}`, 위첨자는 `Fe^{3+}` 로 적습니다.
+
+## AI 와 검색엔진이 읽는 글
+
+소식, 논문, 구성원, 장비 목록은 `index.html` 의 `auto` 구역에도 글로 들어 있습니다. 수정용 페이지에서 저장하면 자동으로 갱신됩니다. `js/data.js` 만 직접 고쳤다면 수정용 페이지를 한 번 열어 저장한 뒤 `index.html` 을 올려 주세요.
+
 ## 사진 출처
 
 - `img/ring.jpg` (홈의 NSLS-II 항공사진): Image courtesy of Brookhaven National Laboratory. [원본](https://www.bnl.gov/newsroom/news.php?a=212507), [사용 조건](https://www.bnl.gov/newsroom/image-use.php). 출처 문구를 지우지 마세요.
