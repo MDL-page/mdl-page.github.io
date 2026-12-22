@@ -534,4 +534,4 @@ window.FACILITIES_COMPUTATIONAL = [
    analytics.google.com > 관리 > 데이터 스트림 에 있는 "G-" 로 시작하는 값을 넣습니다.
    무엇이 기록되는지는 js/stats.js 맨 위에 적혀 있습니다.
    ========================================================================== */
-window.GA_ID = "";
+window.GA_ID = "G-WNXVJF8F6T";
