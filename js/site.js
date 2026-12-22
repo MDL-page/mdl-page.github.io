@@ -1,37 +1,48 @@
 /* 화면을 그리는 코드입니다. 내용을 고칠 때는 이 파일이 아니라 js/data.js 를 여세요.
-   순서: 구성원·장비 → 소식 → 논문 → 외부 링크 → 화면 전환과 스크롤 */
+   순서: 구성원·장비 → 소식 → 논문 → 외부 링크 → 화면 전환과 스크롤
+   data-item 은 수정용 페이지(edit.html)가 어떤 항목인지 알아보는 표시입니다. */
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const pic = n => (window.PREVIEW && PREVIEW[n]) || 'img/'+n;   // PREVIEW 는 수정용 페이지에서만 씁니다
 // 구성원, 장비
-const person = ({photo:i,name:n,role:r,text:t,email:m}) => `<article><img src="img/${i}" alt="${esc(n)}" loading="lazy"><h3>${esc(n)}</h3>${r?`<small>${esc(r)}</small>`:''}${t?`<p>${esc(t)}</p>`:''}${m?`<a href="mailto:${m}">${m}</a>`:''}</article>`;
-const gear = ({photo:i,name:n,text:t}) => `<article><div class="g"><img src="img/${i}" alt="${esc(n)}" loading="lazy"></div><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`;
-$('grad').innerHTML = GRADUATES.map(person).join(''); $('under').innerHTML = UNDERGRADUATES.map(person).join('');
-$('gearE').innerHTML = FACILITIES_EXPERIMENTAL.map(gear).join(''); $('gearC').innerHTML = FACILITIES_COMPUTATIONAL.map(gear).join('');
-
-$('alumni').innerHTML = ALUMNI.map(t=>`<li>${esc(t)}</li>`).join('');
-$('updated').textContent = 'Last updated '+SITE_UPDATED;
+const person = key => ({photo:i,name:n,role:r,text:t,email:m},k) => `<article data-item="${key}.${k}"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"><h3>${esc(n)}</h3>${r?`<small>${esc(r)}</small>`:''}${t?`<p>${esc(t)}</p>`:''}${m?`<a href="mailto:${m}">${m}</a>`:''}</article>`;
+const gear = key => ({photo:i,name:n,text:t},k) => `<article data-item="${key}.${k}"><div class="g"><img src="${pic(i)}" alt="${esc(n)}" loading="lazy"></div><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`;
+const drawPeople = () => {
+  $('grad').innerHTML = GRADUATES.map(person('GRADUATES')).join(''); $('under').innerHTML = UNDERGRADUATES.map(person('UNDERGRADUATES')).join('');
+  $('gearE').innerHTML = FACILITIES_EXPERIMENTAL.map(gear('FACILITIES_EXPERIMENTAL')).join(''); $('gearC').innerHTML = FACILITIES_COMPUTATIONAL.map(gear('FACILITIES_COMPUTATIONAL')).join('');
+  $('alumni').innerHTML = ALUMNI.map((t,k)=>`<li data-item="ALUMNI.${k}">${esc(t)}</li>`).join('');
+  $('updated').textContent = 'Last updated '+SITE_UPDATED;
+};
 
 // 소식
-$('newsList').innerHTML = NEWS.map(m => `<section class="month"><h2>${m.month}</h2><div>${m.items.map(it => `<article><p>${esc(it.text)}</p>${it.photos.length?`<div class="pics">${it.photos.map(p=>`<button type="button" aria-label="Enlarge photo"><img src="img/${p}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>`).join('');
+const drawNews = () => {
+$('newsList').innerHTML = NEWS.map((m,a) => `<section class="month"><h2>${m.month}</h2><div>${m.items.map((it,b) => `<article data-item="NEWS.${a}.${b}"><p>${esc(it.text)}</p>${it.photos.length?`<div class="pics">${it.photos.map(p=>`<button type="button" aria-label="Enlarge photo"><img src="${pic(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>`).join('');
 // 홈의 Latest news: data.js 에서 home 이 붙은 소식을 위에서부터 3개
-const latest = NEWS.flatMap(m => m.items.filter(i=>i.home).map(i=>({...i,month:m.month}))).slice(0,3);
-$('homeNews').innerHTML = latest.map(n => `<a href="#news"><img src="img/${n.home}" alt="" loading="lazy"><small>${n.month}</small><p>${esc(n.text)}</p></a>`).join('');
+const latest = NEWS.flatMap((m,a) => m.items.map((i,b)=>({...i,month:m.month,key:a+'.'+b})).filter(i=>i.home)).slice(0,3);
+$('homeNews').innerHTML = latest.map(n => `<a href="#news" data-item="NEWS.${n.key}"><img src="${pic(n.home)}" alt="" loading="lazy"><small>${n.month}</small><p>${esc(n.text)}</p></a>`).join('');
+};
 const box = document.createElement('dialog'); box.id='box'; box.innerHTML='<img alt="Enlarged photo"><form method="dialog"><button>Close</button></form>'; document.body.append(box);
 $('newsList').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ box.firstChild.src=b.firstChild.src; box.showModal(); } });
 box.addEventListener('click', e => { if(e.target===box) box.close(); });
 box.addEventListener('submit', e => { e.preventDefault(); box.close(); });
 
 // 논문
-const years = [...new Set(PUBS.map(p=>p.year))];
-$('yr').innerHTML = '<option value="">All</option>'+years.map(y=>`<option>${y}</option>`).join('');
+let years = [];
+const bold = s => BOLD_AUTHORS.reduce((t,n)=>t.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w-])','g'),'<b>$&</b>'),s);   // 굵게 할 이름은 data.js 의 BOLD_AUTHORS
+const drawYears = () => {
+  const now=$('yr').value; years=[...new Set(PUBS.map(p=>p.year))];
+  $('yr').innerHTML = '<option value="">All</option>'+years.map(y=>`<option>${esc(y)}</option>`).join(''); $('yr').value=years.includes(now)?now:'';
+};
 const list = () => {
   const q=$('q').value.trim().toLowerCase(), y=$('yr').value;
   const hit=PUBS.filter(p=>(!y||p.year===y)&&(!q||(p.title+p.authors+p.journal+p.year).toLowerCase().includes(q)));
   $('count').textContent = hit.length+(hit.length===1?' article':' articles');
-  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li><h3>${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:esc(p.title)}</h3><p>${esc(p.authors).replace(/I\. Han/g,'<b>I. Han</b>')}</p><p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p></li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
+  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li data-item="PUBS.${PUBS.indexOf(p)}"><h3>${p.link?`<a href="${esc(p.link)}">${esc(p.title)}</a>`:esc(p.title)}</h3><p>${bold(esc(p.authors))}</p><p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p></li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
 };
-$('q').addEventListener('input',list); $('yr').addEventListener('change',list); list();
+$('q').addEventListener('input',list); $('yr').addEventListener('change',list);
+window.drawAll = () => { drawPeople(); drawNews(); drawYears(); list(); };
+drawAll();
 
 // 외부 링크는 새 탭으로 (구글 사이트 안에 삽입돼도 열리도록)
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="http"]'); if(a){ a.target='_blank'; a.rel='noopener'; } },true);

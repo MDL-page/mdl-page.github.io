@@ -251,9 +251,12 @@ window.NEWS = [
        journal: "Acta Materialia, 300, 120000",
        link: "https://doi.org/..." },
 
-   authors 의 "I. Han" 은 자동으로 굵게 표시됩니다. 링크가 없으면 link: "" 로 둡니다.
+   아래 BOLD_AUTHORS 에 적은 이름은 저자 목록에서 자동으로 굵게 표시됩니다. 연구실 사람이 늘면 추가하세요.
+   링크가 없으면 link: "" 로 둡니다.
    홈 화면의 대표 논문 4편은 index.html 의 [홈 6] 부분에서 바꿉니다.
    ========================================================================== */
+window.BOLD_AUTHORS = ["I. Han", "W. Cho", "Y. Youn"];
+
 window.PUBS = [
 
   /* ---------- Under review ---------- */
@@ -465,8 +468,8 @@ window.UNDERGRADUATES = [
   { photo: "member-5.jpg", name: "Jaeik Jung (정재익)", role: "Third year",
     text: "He is interested in controlling microstructural properties and improving performance through process condition control and data analysis. In his free time, he enjoys watching variety shows and going to karaoke.",
     email: "jaeik1109@knu.ac.kr" },
-  { photo: "member-6.jpg", name: "Minhyuk Lim (임민혁)", role: "Fourth year, Nano & Advanced Materials Science and Engineering",
-    text: "His research focuses on quantitative microstructure descriptors and interpretable statistical models with uncertainty for predicting material properties and guiding experiments.",
+  { photo: "member-6.jpg", name: "Minhyuk Lim (임민혁)", role: "Fourth year",
+    text: "Minhyuk is a fourth-year undergraduate student majoring in Nano & Advanced Materials Science and Engineering at Kyungpook National University. His research focuses on linking microstructure to material properties using explainable statistical models.",
     email: "preudpreed@knu.ac.kr" },
   { photo: "member-7.jpg", name: "Minhyeok Lim (임민혁)", role: "Third year",
     text: "He is interested in designing and developing high-performance materials for practical applications through experiments and data analysis. In his free time, he enjoys watching baseball or walking with his dog.",
