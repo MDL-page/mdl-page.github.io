@@ -71,3 +71,16 @@ function paint(){
 burger.addEventListener('click',()=>{ const o=nav.classList.toggle('open'); burger.setAttribute('aria-expanded',o); paint(); });
 nav.addEventListener('click',close); addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); addEventListener('hashchange',route); route();
 }
+
+// 새 버전 확인: 브라우저가 저장해 둔 옛 사본으로 열렸으면 한 번 새로고침 (수정한 내용이 바로 보이도록)
+if(location.hostname==='mdl-page.github.io' && !/[?&]edit=/.test(location.search)) (async()=>{
+  try{
+    if(Date.now()-(+sessionStorage.getItem('mdl-fresh')||0)<60000) return;
+    const page=fetch(location.pathname+location.search,{cache:'no-cache'}).then(r=>r.ok&&Date.parse(r.headers.get('last-modified'))-Date.parse(document.lastModified)>1500);
+    const files=['js/data.js','js/site.js','js/stats.js','css/site.css'].map(async u=>{
+      const old=await (await fetch(u,{cache:'force-cache'})).text(), r=await fetch(u,{cache:'no-cache'});
+      return r.ok && old!==await r.text();
+    });
+    if((await Promise.all([page,...files])).some(Boolean) && scrollY<200){ sessionStorage.setItem('mdl-fresh',Date.now()); location.reload(); }
+  }catch{}
+})();
