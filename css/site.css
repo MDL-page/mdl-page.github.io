@@ -105,3 +105,4 @@ footer{background:var(--dark);color:#fff;padding:56px 0 32px;font-size:15.5px}fo
 sub,sup{font-size:.68em;line-height:0;letter-spacing:0}
 /* 배경 세로선: 넓은 화면 5줄, 태블릿과 휴대폰(1000px 이하) 3줄 */
 @media(max-width:1000px){body::after{--col:50%}}
+.cards .note{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
