@@ -22,8 +22,10 @@ if(live){
   window['ga-disable-'+id]=off(); draw();
 
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); };
+  // 이 설정은 config 에 넣으면 구글 태그가 무시해서 첫 조회가 두 번 잡힘. 반드시 js 보다 먼저 set 으로 넣을 것
+  gtag('set',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_flags:'SameSite=None;Secure'});
   gtag('js',new Date());
-  gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_flags:'SameSite=None;Secure'});
+  gtag('config',id);
   const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+id; document.head.append(s);
 
   let page='', prev=document.referrer, seen=new Set;
