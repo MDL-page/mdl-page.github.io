@@ -16,6 +16,7 @@
 | 연구 주제 설명 | `index.html` | `[연구]`, `[홈 4]` | 연구 방향이 바뀔 때 |
 | 교수님 소개와 이력 | `index.html` | `[구성원]` | 바뀔 때 |
 | 주소, 호실, 전화 | `index.html` | `[연락처]` | 이사할 때 |
+| 각 페이지 맨 위 사진 | `index.html` | `class="banner"` | 바꾸고 싶을 때 (가로 1600px 이상 권장) |
 | 색 | `css/site.css` | `:root` | 디자인을 바꿀 때 |
 | 첫 화면 초점 효과 | `js/hero.js` | `조절값` | 디자인을 바꿀 때 |
 
@@ -37,6 +38,10 @@
 
 - 내용이 비어 보이면 방금 고친 곳의 쉼표나 따옴표가 빠졌는지 봅니다.
 - 되돌리려면 [변경 기록](https://github.com/MDL-page/mdl-page.github.io/commits/main)에서 직전 버전을 열어 내용을 다시 붙여 넣습니다.
+
+## 사진 출처
+
+- `img/ring.jpg` (홈의 NSLS-II 항공사진): Image courtesy of Brookhaven National Laboratory. [원본](https://www.bnl.gov/newsroom/news.php?a=212507), [사용 조건](https://www.bnl.gov/newsroom/image-use.php). 출처 문구를 지우지 마세요.
 
 ## 폴더 구성
 

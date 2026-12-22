@@ -8,6 +8,7 @@
     [홈 4] 연구 주제 4칸     [홈 5] 연구 방법       [홈 6] 대표 논문 4편
     [홈 7] 연구실 가치       [연구] 연구 주제 설명  [구성원] 교수님 소개와 이력
     [연락처] 주소와 호실     [맨 아래] 하단 정보
+  각 페이지 맨 위 사진: class="banner" 줄의 img/파일이름 을 바꾸면 됩니다.
 ===================================================================== -->
 <head>
 <meta charset="utf-8">
@@ -83,10 +84,13 @@
     <a href="#research-characterization" style="--i:url(../img/research-3.jpg)"><h3>Advanced characterization</h3><p>Diffraction, scattering, imaging and spectroscopy at synchrotrons around the world.</p><span>Read more</span></a>
   </section>
 
-  <!-- [홈 5] 연구 방법 (스크롤하면 커지는 사진) -->
+  <!-- [홈 5] 연구 방법 (스크롤하면 커지는 사진 img/ring.jpg)
+       사진은 BNL 제공 NSLS-II 항공사진입니다. 사용 조건상 credit 문구를 지우면 안 됩니다.
+       원본: https://www.bnl.gov/newsroom/news.php?a=212507 -->
   <section id="grow">
     <div class="pin">
-      <div class="pic"><img src="img/ring.jpg" alt="Aerial view of a synchrotron light source" loading="lazy"></div>
+      <div class="pic"><img src="img/ring.jpg" alt="Aerial view of the National Synchrotron Light Source II at Brookhaven National Laboratory" loading="lazy"></div>
+      <p class="credit">Image courtesy of Brookhaven National Laboratory</p>
       <div class="wrap over">
         <h2>How we work</h2>
         <dl class="four">
@@ -123,7 +127,7 @@
 
 <!-- [연구] 연구 주제 설명. 주제를 추가하면 [홈 4]도 함께 고치세요 -->
 <div class="view" data-view="research" hidden>
-  <div class="banner" style="--i:url(../img/grains.jpg)"><div class="wrap"><h1>Research</h1><p>Understanding and controlling the evolution of materials’ microstructure is fundamental to advancing technology.</p></div></div>
+  <div class="banner bright" style="--i:url(../img/banner-research.jpg)"><div class="wrap"><h1>Research</h1><p>Understanding and controlling the evolution of materials’ microstructure is fundamental to advancing technology.</p></div></div>
   <section class="topic wrap" id="research-solidification">
     <div class="txt"><h2>Metal solidification</h2>
     <p>We investigate metal solidification to understand microstructural evolution and enhance material performance. Our research combines lab-based casting methods, synchrotron-based techniques (e.g., in situ radiography and tomography), and advanced computer vision to enable quantitative characterization and a comprehensive understanding of the solidification process.</p>
@@ -164,7 +168,7 @@
 
 <!-- [구성원] 교수님 소개와 이력만 여기서 고칩니다. 학생은 js/data.js 의 [4] -->
 <div class="view" data-view="members" hidden>
-  <div class="banner" style="--i:url(../img/news-14.jpg)"><div class="wrap"><h1>Members</h1><p>The people behind the experiments.</p></div></div>
+  <div class="banner group" style="--i:url(../img/banner-members.jpg)"><div class="wrap"><h1>Members</h1><p>The people behind the experiments.</p></div></div>
   <section class="wrap block pi">
     <img src="img/member-0.jpg" alt="Insung Han">
     <div><small>Principal investigator</small><h2>Insung Han</h2>
@@ -193,7 +197,7 @@
 
 <!-- [연락처] 주소, 호실, 전화. 바꾸면 [맨 아래]도 함께 확인하세요 -->
 <div class="view" data-view="contact" hidden>
-  <div class="banner" style="--i:url(../img/news-65.jpg)"><div class="wrap"><h1>Contact</h1><p>Please feel free to visit us or send an email.</p></div></div>
+  <div class="banner" style="--i:url(../img/grains.jpg)"><div class="wrap"><h1>Contact</h1><p>Please feel free to visit us or send an email.</p></div></div>
   <section class="wrap block reach">
     <div><h2>Microstructure Design Laboratory</h2><address>Engineering Building 3, Rooms 402 and 403<br>Department of Materials Science and Metallurgical Engineering<br>Kyungpook National University<br>80 Daehak-ro, Buk-gu, Daegu 41566, Republic of Korea</address>
     <a class="more" href="https://www.google.com/maps/search/?api=1&query=35.887693,128.609833">Open in Google Maps</a></div>
