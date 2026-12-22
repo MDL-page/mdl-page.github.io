@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- =====================================================================
+  MDL 홈페이지 뼈대 파일
+  소식, 논문, 구성원, 장비는 여기가 아니라 js/data.js 에서 고칩니다.
+  이 파일에서 고치는 것 (Ctrl+F 로 대괄호 안의 말을 검색):
+    [홈 1] 첫 화면 문구      [홈 2] 빠른 링크       [홈 3] 연구실 소개 문단
+    [홈 4] 연구 주제 4칸     [홈 5] 연구 방법       [홈 6] 대표 논문 4편
+    [홈 7] 연구실 가치       [연구] 연구 주제 설명  [구성원] 교수님 소개와 이력
+    [연락처] 주소와 호실     [맨 아래] 하단 정보
+===================================================================== -->
 <head>
 <meta charset="utf-8">
 <title>Microstructure Design Laboratory</title>
@@ -23,6 +32,7 @@
 <main>
 
 <div class="view" data-view="home">
+  <!-- [홈 1] 첫 화면 문구. 스크롤하면 cap 세 개가 차례로 나옵니다. 가속관 그림 설정은 js/hero.js -->
   <section id="focus">
     <div id="stage">
       <img id="photo" alt="3D rendering of a linear accelerator: a copper accelerating structure running straight down a steel tube">
@@ -45,6 +55,7 @@
     </div>
   </section>
 
+  <!-- [홈 2] 빠른 링크 -->
   <section class="quick">
     <div class="wrap">
       <h2>Quick links</h2>
@@ -57,12 +68,14 @@
     </div>
   </section>
 
+  <!-- [홈 3] 연구실 소개 문단 -->
   <section class="intro wrap">
     <h2>Structure decides performance</h2>
     <p>Our research focuses on uncovering the mechanisms governing microstructural evolution, and on using that knowledge to develop high-performance materials for practical applications. We bring together experiments, computational analysis and data-driven insights.</p>
     <a class="more" href="#research">See our research</a>
   </section>
 
+  <!-- [홈 4] 연구 주제 4칸. 배경 사진은 style 안의 img/파일이름 -->
   <section class="topics" aria-label="Research topics">
     <a href="#research-solidification" style="--i:url(../img/research-0.jpg)"><h3>Metal solidification</h3><p>Casting, in situ radiography and tomography, and computer vision, aimed at better microstructures for recycled structural materials.</p><span>Read more</span></a>
     <a href="#research-extreme" style="--i:url(../img/research-1.jpg)"><h3>Materials in extreme conditions</h3><p>Custom in situ cells that recreate harsh environments, to watch structural materials degrade in real time.</p><span>Read more</span></a>
@@ -70,6 +83,7 @@
     <a href="#research-characterization" style="--i:url(../img/research-3.jpg)"><h3>Advanced characterization</h3><p>Diffraction, scattering, imaging and spectroscopy at synchrotrons around the world.</p><span>Read more</span></a>
   </section>
 
+  <!-- [홈 5] 연구 방법 (스크롤하면 커지는 사진) -->
   <section id="grow">
     <div class="pin">
       <div class="pic"><img src="img/ring.jpg" alt="Aerial view of a synchrotron light source" loading="lazy"></div>
@@ -90,6 +104,7 @@
     <div class="three" id="homeNews"></div>
   </section>
 
+  <!-- [홈 6] 대표 논문 4편. 직접 고른 목록이라 자동으로 바뀌지 않습니다. 첫 칸(lead)은 그림 없는 강조 칸 -->
   <section class="tint">
     <div class="wrap block">
       <div class="head"><h2>Selected publications</h2><a class="more" href="#publications">All publications</a></div>
@@ -102,9 +117,11 @@
     </div>
   </section>
 
+  <!-- [홈 7] 연구실 가치 -->
   <section class="values"><div class="wrap"><h2>Lab values</h2><p>Creativity, integrity, diligence, perseverance and harmony.</p></div></section>
 </div>
 
+<!-- [연구] 연구 주제 설명. 주제를 추가하면 [홈 4]도 함께 고치세요 -->
 <div class="view" data-view="research" hidden>
   <div class="banner" style="--i:url(../img/grains.jpg)"><div class="wrap"><h1>Research</h1><p>Understanding and controlling the evolution of materials’ microstructure is fundamental to advancing technology.</p></div></div>
   <section class="topic wrap" id="research-solidification">
@@ -136,6 +153,7 @@
   </section>
 </div>
 
+<!-- 논문 페이지: 목록은 js/data.js 의 [3] -->
 <div class="view" data-view="publications" hidden>
   <div class="banner" style="--i:url(../img/fig-kfes.jpg)"><div class="wrap"><h1>Publications</h1><p>Journal articles from the group and Prof. Insung Han.</p></div></div>
   <section class="wrap block">
@@ -144,6 +162,7 @@
   </section>
 </div>
 
+<!-- [구성원] 교수님 소개와 이력만 여기서 고칩니다. 학생은 js/data.js 의 [4] -->
 <div class="view" data-view="members" hidden>
   <div class="banner" style="--i:url(../img/news-14.jpg)"><div class="wrap"><h1>Members</h1><p>The people behind the experiments.</p></div></div>
   <section class="wrap block pi">
@@ -156,20 +175,23 @@
   </section>
   <section class="wrap block"><h2>Graduate students</h2><div class="people" id="grad"></div></section>
   <section class="wrap block"><h2>Undergraduate students</h2><div class="people" id="under"></div></section>
-  <section class="wrap block"><h2>Alumni</h2><ul class="plain"><li>Young-A Youn, Undergraduate Researcher</li><li>Donghwan Son, Undergraduate Researcher</li></ul></section>
+  <section class="wrap block"><h2>Alumni</h2><ul class="plain" id="alumni"></ul></section>
 </div>
 
+<!-- 소식 페이지: 목록은 js/data.js 의 [2] -->
 <div class="view" data-view="news" hidden>
   <div class="banner" style="--i:url(../img/news-5.jpg)"><div class="wrap"><h1>News</h1><p>Beamtimes, conferences and life in the lab.</p></div></div>
   <section class="wrap block" id="newsList"></section>
 </div>
 
+<!-- 장비 페이지: 목록은 js/data.js 의 [5] -->
 <div class="view" data-view="facilities" hidden>
   <div class="banner" style="--i:url(../img/news-17.jpg)"><div class="wrap"><h1>Facilities</h1><p>We are still setting up experimental and computational facilities; this list is being updated.</p></div></div>
   <section class="wrap block"><h2>Experimental</h2><div class="gear" id="gearE"></div></section>
   <section class="wrap block"><h2>Computational</h2><div class="gear" id="gearC"></div></section>
 </div>
 
+<!-- [연락처] 주소, 호실, 전화. 바꾸면 [맨 아래]도 함께 확인하세요 -->
 <div class="view" data-view="contact" hidden>
   <div class="banner" style="--i:url(../img/news-65.jpg)"><div class="wrap"><h1>Contact</h1><p>Please feel free to visit us or send an email.</p></div></div>
   <section class="wrap block reach">
@@ -180,11 +202,12 @@
 </div>
 </main>
 
+<!-- [맨 아래] 하단 정보. 최종 수정일은 js/data.js 의 [1] -->
 <footer><div class="wrap">
   <div><b>Microstructure Design Laboratory</b><p>Department of Materials Science and Metallurgical Engineering<br>Kyungpook National University, 80 Daehak-ro, Buk-gu, Daegu 41566</p></div>
   <div class="links"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#members">Members</a><a href="#news">News</a><a href="#facilities">Facilities</a><a href="#contact">Contact</a></div>
   <div><a href="mailto:insung@knu.ac.kr">insung@knu.ac.kr</a><p>+82 53-950-7821</p></div>
-  <p class="fine">The accelerator on the home page is a 3D rendering, not a photograph of a real facility.</p>
+  <p class="fine">The accelerator on the home page is a 3D rendering, not a photograph of a real facility. <span id="updated"></span></p>
 </div></footer>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>

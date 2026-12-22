@@ -1,2 +1,51 @@
-# mdl-page.github.io
-Microstructure Design Laboratory (Kyungpook National University) website
+# MDL 홈페이지 수정 안내
+
+경북대학교 Microstructure Design Laboratory 홈페이지입니다.
+주소: https://mdl-page.github.io/ (구글 사이트의 "New site preview" 페이지에도 같은 화면이 들어 있습니다)
+
+## 무엇을 고치려면 어디를 열까
+
+| 고칠 내용 | 파일 | 찾는 표시 | 언제 |
+|---|---|---|---|
+| 최종 수정일 | `js/data.js` | `[1]` | 고칠 때마다 |
+| 소식, 홈의 최신 소식 | `js/data.js` | `[2]` | 새 소식이 있을 때 |
+| 논문 | `js/data.js` | `[3]` | 투고, 게재 확정, 권호 확정 |
+| 학생, 졸업생 | `js/data.js` | `[4]` | 학기 시작과 끝 (학년은 매년 3월) |
+| 장비 | `js/data.js` | `[5]` | 장비가 바뀔 때 |
+| 홈의 대표 논문 4편 | `index.html` | `[홈 6]` | 대표 논문을 바꿀 때 |
+| 연구 주제 설명 | `index.html` | `[연구]`, `[홈 4]` | 연구 방향이 바뀔 때 |
+| 교수님 소개와 이력 | `index.html` | `[구성원]` | 바뀔 때 |
+| 주소, 호실, 전화 | `index.html` | `[연락처]` | 이사할 때 |
+| 색 | `css/site.css` | `:root` | 디자인을 바꿀 때 |
+| 첫 화면 초점 효과 | `js/hero.js` | `조절값` | 디자인을 바꿀 때 |
+
+각 파일 안에 복사해서 쓰는 양식과 설명이 한글로 적혀 있습니다.
+
+## 고치는 순서
+
+1. MDL-page 계정으로 GitHub에 로그인합니다.
+2. 사진이 있으면 먼저 올립니다: [img 폴더에 사진 올리기](https://github.com/MDL-page/mdl-page.github.io/upload/main/img)
+   - 이름은 `2027-01-beamtime-1.jpg` 처럼 영어 소문자, 숫자, 붙임표만 씁니다.
+   - 가로 900px 정도로 줄여 올리면 빨리 열립니다.
+3. 내용을 고칩니다: [js/data.js 편집하기](https://github.com/MDL-page/mdl-page.github.io/edit/main/js/data.js)
+4. `Commit changes` 를 누르고, 메시지에 무엇을 고쳤는지 적습니다. 예) `소식 추가: 2027년 1월 빔타임`
+5. 1~3분 뒤 홈페이지에서 확인합니다. 예전 화면이 보이면 Ctrl+F5 를 누릅니다.
+
+구글 사이트는 이 홈페이지를 불러와 보여주므로 따로 고치거나 다시 게시할 필요가 없습니다.
+
+## 화면이 이상해졌을 때
+
+- 내용이 비어 보이면 방금 고친 곳의 쉼표나 따옴표가 빠졌는지 봅니다.
+- 되돌리려면 [변경 기록](https://github.com/MDL-page/mdl-page.github.io/commits/main)에서 직전 버전을 열어 내용을 다시 붙여 넣습니다.
+
+## 폴더 구성
+
+```
+index.html        화면 뼈대와 고정 문구
+css/site.css      디자인
+js/data.js        소식, 논문, 구성원, 장비  ← 평소에는 이 파일만
+js/site.js        화면을 그리는 코드
+js/hero.js        첫 화면 초점 효과
+js/hero-data.js   첫 화면 그림 (고치지 않음)
+img/              사진
+```
