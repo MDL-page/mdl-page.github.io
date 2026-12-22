@@ -14,11 +14,11 @@ button.go{background:var(--copper);border-color:var(--copper);color:#fff;font-we
 select,input,textarea{width:100%;border:1px solid #918983;padding:8px 10px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:74px;line-height:1.5}
 header select{width:auto;min-height:38px;padding:0 10px}
 iframe{width:100%;height:100%;border:0;background:#fff}
-aside{border-left:1px solid var(--line);overflow-y:auto;padding:18px 18px 60px}
+aside{min-width:0;border-left:1px solid var(--line);overflow-y:auto;padding:18px 18px 60px}
 h2{font-size:19px;margin:0 0 10px;line-height:1.3}h3{font-size:15px;margin:22px 0 8px}p{margin:0 0 10px}.s{color:var(--soft);font-size:14px}
 label{display:block;font-weight:700;margin:13px 0 4px}label small{font-weight:400;color:var(--soft)}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.list{display:grid;gap:5px;padding:0;margin:0;list-style:none}.list button{width:100%;text-align:left;padding:7px 10px;line-height:1.4;height:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:0;margin:0;list-style:none}.list button{width:100%;text-align:left;padding:7px 10px;line-height:1.4;height:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pics figure{margin:0;border:1px solid var(--line)}.pics img{width:100%;height:78px;object-fit:cover;display:block}.pics div{display:flex}.pics div button{flex:1;padding:0;min-height:30px;border:0;border-top:1px solid var(--line);font-size:13px}.pics .on{background:var(--copper);color:#fff}
 .drop{border:2px dashed #a9a29d;padding:15px;text-align:center;margin-top:8px;border-radius:4px;cursor:pointer;display:block;font-weight:400}.drop.over{border-color:var(--copper);background:#fdf1ea}.drop input{position:absolute;opacity:0;width:1px;height:1px}
 .note{background:var(--tint);padding:12px 14px;margin:0 0 14px}
