@@ -91,3 +91,13 @@ footer{background:var(--dark);color:#fff;padding:56px 0 32px;font-size:15.5px}fo
 .gear .g{position:relative}.gear .g img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
 @media(max-width:820px){.topics a::after{background:linear-gradient(#1a121066,#1a1210e6 70%)}}
 .pics button{min-width:90px}#updated{white-space:nowrap}
+/* 홈 [홈 5] 사진 출처 */
+.credit{position:absolute;right:calc((1 - var(--p))*5vw + 14px);bottom:calc((1 - var(--p))*9vh + 10px);margin:0;color:#fff;font-size:13px;text-shadow:0 0 4px #000,0 1px 8px #000}
+/* 구성원 페이지 맨 위 단체사진: 얼굴이 메뉴에 가리지 않게 메뉴 아래에서 시작 */
+.banner.group{min-height:min(calc(var(--H) + 36vw),620px);background:var(--dark)}
+.banner.group::before{top:var(--H);background:linear-gradient(transparent 45%,#1a1210d9),var(--i) 50% 10%/cover}
+.banner.group p,.banner.group h1{text-shadow:0 1px 14px #1a1210}
+@media(max-width:820px){.banner.group{min-height:400px}}
+/* bright: 맨 위 사진을 덜 어둡게. 글자가 있는 왼쪽 아래만 어둡습니다 */
+.banner.bright::before{background:linear-gradient(#1a1210a6,transparent 30%),radial-gradient(75% 130% at 10% 100%,#1a1210d9,#1a12108c 50%,#1a12101a 100%),var(--i) 50% 32%/cover}
+.banner.bright{min-height:460px}
