@@ -41,22 +41,22 @@
 <main>
 
 <div class="view" data-view="home">
-  <!-- [홈 1] 첫 화면 문구. 스크롤하면 cap 세 개가 차례로 나옵니다. 가속관 그림 설정은 js/hero.js -->
+  <!-- [홈 1] 첫 화면 문구. 조금만 스크롤하면 다음 cap 으로 넘어가고, 초점은 그 문구의 data-focus(0 앞 ~ 1 끝)까지 알아서 움직입니다. 가속관 그림 설정은 js/hero.js -->
   <section id="focus">
     <div id="stage">
       <img id="photo" alt="3D rendering of a linear accelerator: a copper accelerating structure running straight down a steel tube">
       <canvas id="view" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div class="wrap caps">
-        <div class="cap" data-from="-1" data-to=".27">
+        <div class="cap" data-from="-1" data-to=".04" data-focus="0">
           <p class="kick">Kyungpook National University<br>Materials Science and Metallurgical Engineering</p>
           <h1>Microstructure Design Laboratory</h1>
           <a class="btn" href="#research">Explore research</a>
         </div>
-        <div class="cap" data-from=".33" data-to=".62">
+        <div class="cap" data-from=".04" data-to=".45" data-focus=".48">
           <p class="big">We diagnose microstructure to design materials with better performance.</p>
         </div>
-        <div class="cap" data-from=".68" data-to="2">
+        <div class="cap" data-from=".45" data-to="2" data-focus="1">
           <p class="big">From microstructural understanding to materials engineered at the atomic and mesoscale.</p>
         </div>
       </div>
@@ -97,7 +97,7 @@
        원본: https://www.bnl.gov/newsroom/news.php?a=212507 -->
   <section id="grow">
     <div class="pin">
-      <div class="pic"><img src="img/ring.jpg" alt="Aerial view of the National Synchrotron Light Source II at Brookhaven National Laboratory" loading="lazy"></div>
+      <div class="pic"><img src="img/ring.jpg" alt="Aerial view of the National Synchrotron Light Source II at Brookhaven National Laboratory" loading="lazy" decoding="async"><div class="dim"></div><i></i><i></i><i></i><i></i></div>
       <p class="credit"><b>National Synchrotron Light Source II</b>Image courtesy of Brookhaven National Laboratory</p>
       <div class="wrap over">
         <h2>How we work</h2>
