@@ -61,15 +61,21 @@ const route=()=>{
   close(); dispatchEvent(new Event('resize'));
 };
 const grow=$('grow'), caps=[...document.querySelectorAll('.cap')], focus_=$('focus');
+const bars=[...grow.querySelectorAll('.pic i')], dim=grow.querySelector('.dim'), over=grow.querySelector('.over'), credit=grow.querySelector('.credit'); let lastP=-1, queued=false;
+const soon=()=>{ if(!queued){ queued=true; requestAnimationFrame(()=>{ queued=false; paint(); }); } };   // 한 프레임에 한 번만
 function paint(){
   const home=!views[0].hidden, fr=focus_.getBoundingClientRect();
   top_.classList.toggle('solid', nav.classList.contains('open') || (home ? fr.bottom<130 : scrollY>300));
   if(!home) return;
-  const f=-fr.top/(fr.height-innerHeight); caps.forEach(c=>c.classList.toggle('on',f>=+c.dataset.from&&f<+c.dataset.to));
-  const r=grow.getBoundingClientRect(); grow.style.setProperty('--p',Math.min(1,Math.max(0,-r.top/((r.height-innerHeight)*.7))));
+  const f=Math.min(1,-fr.top/(fr.height-innerHeight)); caps.forEach(c=>c.classList.toggle('on',f>=+c.dataset.from&&f<+c.dataset.to));
+  // 사진이 커지는 구간: 배치를 다시 계산하지 않는 transform 과 opacity 만 바꾼다
+  const r=grow.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/((r.height-innerHeight)*.7)));
+  if(p===lastP) return; lastP=p;
+  bars.forEach((b,i)=>b.style.transform=i<2?`scaleX(${1-p})`:`scaleY(${1-p})`);
+  credit.style.transform=`translate(${(p-1)*5}vw,${(p-1)*9}vh)`; dim.style.opacity=p*.76; over.style.opacity=Math.max(0,p*2.4-1.4);
 }
 burger.addEventListener('click',()=>{ const o=nav.classList.toggle('open'); burger.setAttribute('aria-expanded',o); paint(); });
-nav.addEventListener('click',close); addEventListener('scroll',paint,{passive:true}); addEventListener('resize',paint); addEventListener('hashchange',route); route();
+nav.addEventListener('click',close); addEventListener('scroll',soon,{passive:true}); addEventListener('resize',paint); addEventListener('hashchange',route); route();
 }
 
 // 새 버전 확인: 브라우저가 저장해 둔 옛 사본으로 열렸으면 한 번 새로고침 (수정한 내용이 바로 보이도록)
@@ -77,7 +83,7 @@ if(location.hostname==='mdl-page.github.io' && !/[?&]edit=/.test(location.search
   try{
     if(Date.now()-(+sessionStorage.getItem('mdl-fresh')||0)<60000) return;
     const page=fetch(location.pathname+location.search,{cache:'no-cache'}).then(r=>r.ok&&Date.parse(r.headers.get('last-modified'))-Date.parse(document.lastModified)>1500);
-    const files=['js/data.js','js/site.js','js/stats.js','css/site.css'].map(async u=>{
+    const files=['js/data.js','js/site.js','js/stats.js','js/hero.js','css/site.css'].map(async u=>{
       const old=await (await fetch(u,{cache:'force-cache'})).text(), r=await fetch(u,{cache:'no-cache'});
       return r.ok && old!==await r.text();
     });
