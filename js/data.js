@@ -457,18 +457,18 @@ window.GRADUATES = [
   { photo: "member-3.jpg", name: "Woobin Cho (조우빈)", role: "Master’s student",
     text: "Woobin is a master’s student in Materials Science and Metallurgical Engineering at Kyungpook National University. He is particularly interested in developing material characterization methods through image analysis. He aims to become an expert in data-driven materials research.",
     email: "binjin@knu.ac.kr" },
-  { photo: "member-4.jpg", name: "Woosol Choi (최우솔)", role: "Integrated B.S.–M.S. program, fourth year",
-    text: "Woosol is a fourth-year student in the Integrated B.S.–M.S. Program in Materials Science and Metallurgical Engineering at Kyungpook National University. He aspires to learn how to leverage in situ X-ray analysis to uncover the hidden mechanisms of microstructural evolution.",
+  { photo: "member-4.jpg", name: "Woosol Choi (최우솔)", role: "Master’s student",
+    text: "Woosol is a master’s student in Materials Science and Metallurgical Engineering at Kyungpook National University. He aspires to learn how to leverage in situ X-ray analysis to uncover the hidden mechanisms of microstructural evolution.",
     email: "thf6401@knu.ac.kr" },
+  { photo: "member-6.jpg", name: "Minhyuk Lim (임민혁)", role: "Integrated B.S.–M.S. program",
+    text: "Minhyuk is a fourth-year student in the Integrated B.S.–M.S. Program in Nano & Advanced Materials Science and Engineering at Kyungpook National University. His research focuses on linking microstructure to material properties using explainable statistical models.",
+    email: "preudpreed@knu.ac.kr" },
 ];
 
 window.UNDERGRADUATES = [
   { photo: "member-5.jpg", name: "Jaeik Jung (정재익)", role: "Third year",
     text: "Jaeik is a third-year undergraduate student majoring in Materials Science and Metallurgical Engineering at Kyungpook National University. He is interested in controlling microstructural properties and improving performance through process condition control and data analysis. In his free time, he enjoys watching variety shows and going to karaoke.",
     email: "jaeik1109@knu.ac.kr" },
-  { photo: "member-6.jpg", name: "Minhyuk Lim (임민혁)", role: "Fourth year",
-    text: "Minhyuk is a fourth-year undergraduate student majoring in Nano & Advanced Materials Science and Engineering at Kyungpook National University. His research focuses on linking microstructure to material properties using explainable statistical models.",
-    email: "preudpreed@knu.ac.kr" },
   { photo: "member-7.jpg", name: "Minhyeok Lim (임민혁)", role: "Third year",
     text: "Minhyeok is a third-year undergraduate student majoring in Materials Science and Metallurgical Engineering at Kyungpook National University. He is interested in designing and developing high-performance materials for practical applications through experiments and data analysis. In his free time, he enjoys watching baseball or walking with his dog.",
     email: "mh812836@knu.ac.kr" },
