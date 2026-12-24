@@ -23,7 +23,7 @@
 /* ==========================================================================
    [1] 최종 수정일  —  내용을 고칠 때마다 함께 바꿔 주세요. 모든 페이지 맨 아래에 표시됩니다.
    ========================================================================== */
-window.SITE_UPDATED = "December 23, 2026";
+window.SITE_UPDATED = "December 24, 2026";
 
 
 /* ==========================================================================
@@ -54,18 +54,10 @@ window.NEWS = [
 
   /* ---------- October 2026 ---------- */
   { month: "October 2026", items: [
-    { text: "Our new graduate student, Anthony, has successfully completed his first synchrotron experiment.",
-      photos: ["news-8.jpg"], home: "news-8.jpg" },
     { text: "We attended the Fall Annual Conference of the Korean Institute of Metals and Materials.",
       photos: [] },
     { text: "Members of the MDL lab presented their research across various sessions at the conference.",
       photos: ["news-9.jpg", "news-10.jpg", "news-11.jpg", "news-12.jpg", "news-13.jpg", "news-14.jpg", "news-15.jpg"], home: "news-14.jpg" },
-  ]},
-
-  /* ---------- September 2026 ---------- */
-  { month: "September 2026", items: [
-    { text: "Anthony joined the Microstructure Design Laboratory as graduate student. Welcome!",
-      photos: [] },
   ]},
 
   /* ---------- August 2026 ---------- */
@@ -73,7 +65,7 @@ window.NEWS = [
     { text: "We have been selected for the third beamtime of 2026 at the Pohang Accelerator Laboratory (PAL) and will conduct synchrotron experiments across October and November 2026.",
       photos: ["news-16.jpg"] },
     { text: "We have relocated our laboratory to Rooms 402 and 403 in Engineering Building 3. Please feel free to visit us anytime if you have any questions!",
-      photos: ["news-17.jpg"] },
+      photos: ["news-17.jpg"], home: "news-17.jpg" },
   ]},
 
   /* ---------- July 2026 ---------- */
@@ -84,8 +76,6 @@ window.NEWS = [
 
   /* ---------- June 2026 ---------- */
   { month: "June 2026", items: [
-    { text: "We wrapped up the semester with a team dinner, welcoming Anthony who will join us as a graduate student next semester. Welcome, Anthony!",
-      photos: ["news-20.jpg"] },
     { text: "Minhyeok joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!",
       photos: [] },
   ]},
@@ -454,9 +444,6 @@ window.PUBS = [
        text: "소개 글", email: "gildong@knu.ac.kr" },
    ========================================================================== */
 window.GRADUATES = [
-  { photo: "member-1.jpg", name: "Makachi Nchekwube", role: "Ph.D. student",
-    text: "Anthony is a Ph.D. student in Materials Science and Metallurgical Engineering at Kyungpook National University. His research focuses on leveraging in-situ X-ray characterization to uncover the fundamental mechanisms governing microstructural evolution during processing. He likes night and early morning jogging.",
-    email: "makachi@knu.ac.kr" },
   { photo: "member-2.jpg", name: "Wonjun Cho (조원준)", role: "Master’s student",
     text: "Wonjun is a master’s student in Materials Science and Metallurgical Engineering at Kyungpook National University. His research focuses on investigating solidification mechanisms through in situ solidification experiments and quantitative analysis of 2D and 3D microstructure images. In his free time, he enjoys playing games and going to karaoke with friends.",
     email: "wonjun@knu.ac.kr" },
