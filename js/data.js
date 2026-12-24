@@ -60,10 +60,18 @@ window.NEWS = [
 
   /* ---------- October 2026 ---------- */
   { month: "October 2026", items: [
+    { text: "Our new graduate student has successfully completed his first synchrotron experiment.",
+      photos: ["news-8.jpg"] },
     { text: "We attended the Fall Annual Conference of the Korean Institute of Metals and Materials.",
       photos: [] },
     { text: "Members of the MDL lab presented their research across various sessions at the conference.",
       photos: ["news-9.jpg", "news-10.jpg", "news-11.jpg", "news-12.jpg", "news-13.jpg", "news-14.jpg", "news-15.jpg"], home: "news-14.jpg" },
+  ]},
+
+  /* ---------- September 2026 ---------- */
+  { month: "September 2026", items: [
+    { text: "A new graduate student joined the Microstructure Design Laboratory. Welcome!",
+      photos: [] },
   ]},
 
   /* ---------- August 2026 ---------- */
@@ -82,6 +90,8 @@ window.NEWS = [
 
   /* ---------- June 2026 ---------- */
   { month: "June 2026", items: [
+    { text: "We wrapped up the semester with a team dinner, welcoming a new graduate student who will join us next semester. Welcome!",
+      photos: ["news-20.jpg"] },
     { text: "Minhyeok joined the Microstructure Design Laboratory as undergraduate researcher. Welcome!",
       photos: [] },
   ]},
