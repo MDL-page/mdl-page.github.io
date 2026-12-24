@@ -236,6 +236,7 @@ window.NEWS = [
    새 논문은 같은 year 묶음의 맨 위에 넣습니다. 화면 순서는 이 파일의 순서와 같습니다.
 
    year 에 쓰는 값:  "Under review" (심사 중)  →  "In press" (게재 확정)  →  "2026" (출판 연도)
+     심사 중인 논문은 journal 을 "" 로 비워 저널 이름을 공개하지 않습니다. 게재가 확정되면 적습니다.
      상태가 바뀌면 year 를 고치고, 항목을 그 묶음 위치로 옮긴 뒤 link 를 넣습니다.
 
    복사해서 쓰는 양식:
@@ -257,17 +258,17 @@ window.PUBS = [
   { year: "Under review",
     title: "Bi-content-dependent evolution of Mg_3Bi_2 particles and its effect on microstructure and tensile properties of high-speed-extruded Mg-Bi-Al alloys",
     authors: "G. W. An, T. H. H. Nguyen, W. Cho, I. Han, J. H. Ha, H. Yu, and S. H. Park",
-    journal: "Journal of Materials Research and Technology",
+    journal: "",
     link: "" },
   { year: "Under review",
     title: "Machine-Learning-Assisted Morphology Mapping of CTAB-Directed Mesoporous Silica with Liquid-Phase TEM Insights into Growth",
     authors: "H. Xiong, S. Yu, X. Zhang, W. Yin, X. Wu, S. Cheng, J. Xiang, J. Duan, H. Xiang, J. Ren, I. Han, M. Gu, J. Kim, N. Cheng, B. Ge, D. Tang, Q. Zhang, and X. Song",
-    journal: "Small Methods",
+    journal: "",
     link: "" },
   { year: "Under review",
     title: "Pore topology-guided strain accommodation in silicon anodes revealed by quantitative visualization of lithiation dynamics",
     authors: "Y. Tang, X. Wu, X. Zhang, L. Qin, D. Yang, X. Hui, S. Cheng, H. Xiang, J. Ren, Z. Sun, J. Pan, S. Ju, I. Han, Y. Seong, J. Kim, C. Zhang, Q. Zhang, and X. Song",
-    journal: "ACS Nano",
+    journal: "",
     link: "" },
 
   /* ---------- In press ---------- */

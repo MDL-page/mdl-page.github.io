@@ -41,7 +41,7 @@ const list = () => {
   const q=$('q').value.trim().toLowerCase(), y=$('yr').value;
   const hit=PUBS.filter(p=>(!y||p.year===y)&&(!q||plain(p.title+' '+p.authors+' '+p.journal+' '+p.year).toLowerCase().includes(q)));
   $('count').textContent = hit.length+(hit.length===1?' article':' articles');
-  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li data-item="PUBS.${PUBS.indexOf(p)}"><h3>${p.link?`<a href="${esc(p.link)}">${sub(p.title)}</a>`:sub(p.title)}</h3><p>${bold(esc(p.authors))}</p><p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p></li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
+  $('pubs').innerHTML = years.map(yy=>{ const g=hit.filter(p=>p.year===yy); return g.length?`<section class="yr"><h2>${yy}</h2><ol>${g.map(p=>`<li data-item="PUBS.${PUBS.indexOf(p)}"><h3>${p.link?`<a href="${esc(p.link)}">${sub(p.title)}</a>`:sub(p.title)}</h3><p>${bold(esc(p.authors))}</p>${p.journal||p.featured?`<p><em>${esc(p.journal)}</em>${p.featured?' · Featured in '+p.featured.map(f=>`<a href="${esc(f[1])}">${f[0]}</a>`).join(' and '):''}</p>`:''}</li>`).join('')}</ol></section>`:''; }).join('') || '<p>No articles match. Try a shorter search.</p>';
 };
 $('q').addEventListener('input',list); $('yr').addEventListener('change',list);
 window.drawAll = () => { drawPeople(); drawNews(); drawYears(); list(); };
