@@ -57,7 +57,8 @@ const route=()=>{
   const h=location.hash.slice(1)||'home', name=views.some(v=>v.dataset.view===h.split('-')[0])?h.split('-')[0]:'home';
   views.forEach(v=>v.hidden=v.dataset.view!==name);
   nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const sub=h.includes('-')&&$(h); if(sub) sub.scrollIntoView(); else scrollTo(0,0);
+  const sub=h.includes('-')&&$(h); // scrollIntoView 는 바깥 구글 사이트까지 끌어내려 상단 메뉴를 가리므로 이 페이지 안에서만 움직인다
+  scrollTo(0, sub ? sub.getBoundingClientRect().top+scrollY-top_.offsetHeight : 0);
   close(); dispatchEvent(new Event('resize'));
 };
 const grow=$('grow'), caps=[...document.querySelectorAll('.cap')], focus_=$('focus');
@@ -76,6 +77,13 @@ function paint(){
 }
 burger.addEventListener('click',()=>{ const o=nav.classList.toggle('open'); burger.setAttribute('aria-expanded',o); paint(); });
 nav.addEventListener('click',close); addEventListener('scroll',soon,{passive:true}); addEventListener('resize',paint); addEventListener('hashchange',route); route();
+// 메뉴와 사진 링크: 브라우저의 기본 이동도 바깥 페이지를 움직일 수 있어 직접 처리한다
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]:not(.skip)'); if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+  e.preventDefault(); const old=location.href, to=a.getAttribute('href');
+  if(to===location.hash) return route();
+  history.pushState(null,'',to); dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}));
+});
 }
 
 // 새 버전 확인: 브라우저가 저장해 둔 옛 사본으로 열렸으면 한 번 새로고침 (수정한 내용이 바로 보이도록)
