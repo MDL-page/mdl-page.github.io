@@ -42,6 +42,12 @@ window.SITE_UPDATED = "December 24, 2026";
    ========================================================================== */
 window.NEWS = [
 
+  /* ---------- December 2026 ---------- */
+  { month: "December 2026", items: [
+    { text: "We celebrated the holiday season with a lab Christmas party. Merry Christmas and a Happy New Year from the MDL!",
+      photos: ["2026-12-christmas-party.jpg"], home: "2026-12-christmas-party-home.jpg" },
+  ]},
+
   /* ---------- November 2026 ---------- */
   { month: "November 2026", items: [
     { text: "Our group successfully carried out its first overseas synchrotron experiment at the 18-ID beamline of NSLS-II, Brookhaven National Laboratory!",
